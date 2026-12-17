@@ -309,7 +309,7 @@ const unmortV=i=>Math.ceil(T[i].p/2*1.1);
 /* ================= RENDERER ================= */
 const cv=$('gl');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-const PRMAX=Math.min(devicePixelRatio||1,2);let PXR=Math.min(PRMAX,1.5);const GPU=(()=>{try{const g=R.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return String(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER))}catch(e){return''}})(),SOFT=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(GPU);if(SOFT)PXR=.6;R.setPixelRatio(PXR);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;let shDirty=3;const markSh=()=>{shDirty=3};R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+const PRMAX=Math.min(devicePixelRatio||1,2);let PXR=PRMAX;const GPU=(()=>{try{const g=R.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return String(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER))}catch(e){return''}})(),SOFT=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(GPU);if(SOFT)PXR=.6;R.setPixelRatio(PXR);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;let shDirty=3;const markSh=()=>{shDirty=3};R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#dfe9ef');
 scene.environment=new THREE.PMREMGenerator(R).fromScene(new THREE.RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(42,1,.1,200);
@@ -1127,11 +1127,12 @@ cv.addEventListener('pointerup',e=>{if(!S||!down||Math.hypot(e.clientX-down[0],e
 /* ================= LOOP ================= */
 let lastT=performance.now(),lastTimer=0;
 let lastRaf=0;const fq={t0:0,n:0,last:0,hold:0,ms:0,slow:0};
+function slowNote(ms){const el=document.getElementById('fps');if(el)el.style.display='block';const w=document.getElementById('gpuw');if(w&&!SOFT){w.innerHTML='<button type="button" aria-label="Close" onclick="this.parentNode.style.display=\'none\'">×</button><b>The game is running slowly in this browser ('+Math.round(1000/ms)+' fps).</b> Check that graphics acceleration is on (Settings → System), that Energy Saver / Efficiency mode is off, and that the browser uses your graphics card. The box at the bottom left shows what it uses.';w.style.display='block'}}
 addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!/input|select|textarea/i.test(document.activeElement.tagName)){const el=document.getElementById('fps');el.style.display=el.style.display==='block'?'none':'block'}});
 setInterval(()=>{const el=document.getElementById('fps');if(el&&el.style.display==='block')el.textContent=`${fq.ms?Math.round(1000/fq.ms):'…'} fps · resolution ${PXR.toFixed(2)}× · shadows ${sun.castShadow?'on':'off'}\n${GPU||'unknown GPU'}`},500);
 function adaptRes(now){if(!fq.t0){fq.t0=now;fq.n=0;return}fq.n++;const el=now-fq.t0;if(el<1500)return;const ms=el/fq.n;fq.t0=now;fq.n=0;if(document.hidden||now<fq.hold)return;
-  fq.ms=ms;if(ms>24&&PXR<=.6&&sun.castShadow&&++fq.slow>=2){sun.castShadow=false;markSh()}
-  let np=PXR;if(ms>21&&PXR>.6)np=Math.max(.6,PXR-.2);else if(ms<11.5&&PXR<PRMAX)np=Math.min(PRMAX,PXR+.25);
+  fq.ms=ms;if(ms>40){if(++fq.slow===3)slowNote(ms)}else fq.slow=0;
+  let np=PXR;if(ms<11.5&&PXR<PRMAX)np=Math.min(PRMAX,PXR+.25);
   if(np!==PXR){PXR=np;R.setPixelRatio(PXR);resize();fq.hold=now+3000}}function loop(now){requestAnimationFrame(loop);lastRaf=performance.now();frame(now,true)}
 setInterval(()=>{if(document.hidden||performance.now()-lastRaf>400)frame(performance.now(),false)},200);
 function frame(now,draw){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
