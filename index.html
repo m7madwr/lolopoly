@@ -11,7 +11,9 @@
 :root{color-scheme:light;--blue:#4a7cf5;--ink:#2a2622;--cream:#fbf8f1;--brown:#4b3326}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#2b1a12;font:16px/1.4 Fredoka,system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none}
-canvas#gl{position:fixed;inset:0;display:block;touch-action:none}
+canvas#gl{position:fixed;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+#gpuw{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;background:#fff3cd;color:#5a4300;border:2px solid #e0b84a;border-radius:14px;padding:10px 40px 10px 14px;max-width:min(560px,92vw);font-size:15px;line-height:1.35;display:none}#gpuw button{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;cursor:pointer;color:#5a4300}
+#fps{position:fixed;left:8px;bottom:8px;z-index:30;background:rgba(0,0,0,.65);color:#fff;font:12px/1.4 monospace;padding:4px 8px;border-radius:6px;display:none;white-space:pre}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
 .menu{position:fixed;left:max(16px,3vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3;width:min(330px,calc(100vw - 32px))}
@@ -222,6 +224,7 @@ button:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
     <p class="small" id="jStat" aria-live="polite">Connecting…</p><div class="lob" id="lobList2"></div><button type="button" class="btn" id="leaveRoom" style="width:100%;background:#8a7f6e">Host my own game instead</button></div>
 </div></div>
 <div class="ov modal" id="win"><div class="card"><h2 id="wtext"></h2><p id="wsub"></p><div class="row"><button class="btn" id="again">New game</button></div></div></div>
+<div id="gpuw" role="status"><button type="button" aria-label="Close" onclick="this.parentNode.style.display='none'">×</button><b>Your browser is not using your graphics card</b>, so the game will be slow. Turn on <b>“Use graphics acceleration when available”</b> in your browser settings (Settings → System), then restart the browser.</div><div id="fps"></div>
 <div id="load">Setting up the table…</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -306,14 +309,14 @@ const unmortV=i=>Math.ceil(T[i].p/2*1.1);
 /* ================= RENDERER ================= */
 const cv=$('gl');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-const PRMAX=Math.min(devicePixelRatio||1,2);let PXR=Math.min(PRMAX,1.5);R.setPixelRatio(PXR);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;let shDirty=3;const markSh=()=>{shDirty=3};R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+const PRMAX=Math.min(devicePixelRatio||1,2);let PXR=Math.min(PRMAX,1.5);const GPU=(()=>{try{const g=R.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return String(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER))}catch(e){return''}})(),SOFT=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(GPU);if(SOFT)PXR=.6;R.setPixelRatio(PXR);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;let shDirty=3;const markSh=()=>{shDirty=3};R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#dfe9ef');
 scene.environment=new THREE.PMREMGenerator(R).fromScene(new THREE.RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(42,1,.1,200);
 scene.fog=new THREE.Fog('#cfe0e4',34,80);
 scene.add(new THREE.HemisphereLight('#fff6e8','#6a4a3a',.14));
 const sun=new THREE.DirectionalLight('#fff0dc',.98);sun.position.set(-10,24,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=4;
-Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:8,far:50});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;scene.add(sun);
+Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:8,far:50});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;scene.add(sun);if(SOFT){sun.castShadow=false;setTimeout(()=>{const w=document.getElementById('gpuw');if(w)w.style.display='block'},1500)}
 const fill=new THREE.DirectionalLight('#cfe0ff',.16);fill.position.set(12,10,-10);scene.add(fill);
 const MAXA=R.capabilities.getMaxAnisotropy();
 const tex=(c,rep)=>{const t=new THREE.CanvasTexture(c);t.anisotropy=Math.min(8,MAXA);t.encoding=THREE.sRGBEncoding;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t};
@@ -1123,9 +1126,12 @@ cv.addEventListener('pointerup',e=>{if(!S||!down||Math.hypot(e.clientX-down[0],e
 
 /* ================= LOOP ================= */
 let lastT=performance.now(),lastTimer=0;
-let lastRaf=0;const fq={t0:0,n:0,last:0,hold:0};
+let lastRaf=0;const fq={t0:0,n:0,last:0,hold:0,ms:0,slow:0};
+addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!/input|select|textarea/i.test(document.activeElement.tagName)){const el=document.getElementById('fps');el.style.display=el.style.display==='block'?'none':'block'}});
+setInterval(()=>{const el=document.getElementById('fps');if(el&&el.style.display==='block')el.textContent=`${fq.ms?Math.round(1000/fq.ms):'…'} fps · resolution ${PXR.toFixed(2)}× · shadows ${sun.castShadow?'on':'off'}\n${GPU||'unknown GPU'}`},500);
 function adaptRes(now){if(!fq.t0){fq.t0=now;fq.n=0;return}fq.n++;const el=now-fq.t0;if(el<1500)return;const ms=el/fq.n;fq.t0=now;fq.n=0;if(document.hidden||now<fq.hold)return;
-  let np=PXR;if(ms>21&&PXR>.75)np=Math.max(.75,PXR-.25);else if(ms<11.5&&PXR<PRMAX)np=Math.min(PRMAX,PXR+.25);
+  fq.ms=ms;if(ms>24&&PXR<=.6&&sun.castShadow&&++fq.slow>=2){sun.castShadow=false;markSh()}
+  let np=PXR;if(ms>21&&PXR>.6)np=Math.max(.6,PXR-.2);else if(ms<11.5&&PXR<PRMAX)np=Math.min(PRMAX,PXR+.25);
   if(np!==PXR){PXR=np;R.setPixelRatio(PXR);resize();fq.hold=now+3000}}function loop(now){requestAnimationFrame(loop);lastRaf=performance.now();frame(now,true)}
 setInterval(()=>{if(document.hidden||performance.now()-lastRaf>400)frame(performance.now(),false)},200);
 function frame(now,draw){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
