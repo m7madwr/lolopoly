@@ -306,17 +306,17 @@ const unmortV=i=>Math.ceil(T[i].p/2*1.1);
 /* ================= RENDERER ================= */
 const cv=$('gl');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+const PRMAX=Math.min(devicePixelRatio||1,2);let PXR=Math.min(PRMAX,1.5);R.setPixelRatio(PXR);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;let shDirty=3;const markSh=()=>{shDirty=3};R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#dfe9ef');
 scene.environment=new THREE.PMREMGenerator(R).fromScene(new THREE.RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(42,1,.1,200);
 scene.fog=new THREE.Fog('#cfe0e4',34,80);
 scene.add(new THREE.HemisphereLight('#fff6e8','#6a4a3a',.14));
-const sun=new THREE.DirectionalLight('#fff0dc',.98);sun.position.set(-10,24,9);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.radius=4;
-Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;scene.add(sun);
+const sun=new THREE.DirectionalLight('#fff0dc',.98);sun.position.set(-10,24,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=4;
+Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:8,far:50});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;scene.add(sun);
 const fill=new THREE.DirectionalLight('#cfe0ff',.16);fill.position.set(12,10,-10);scene.add(fill);
 const MAXA=R.capabilities.getMaxAnisotropy();
-const tex=(c,rep)=>{const t=new THREE.CanvasTexture(c);t.anisotropy=MAXA;t.encoding=THREE.sRGBEncoding;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t};
+const tex=(c,rep)=>{const t=new THREE.CanvasTexture(c);t.anisotropy=Math.min(8,MAXA);t.encoding=THREE.sRGBEncoding;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
 const std=o=>new THREE.MeshStandardMaterial({envMapIntensity:.5,...o});
 const mesh=(g,m,cs=true,rs=true)=>{const x=new THREE.Mesh(g,m);x.castShadow=cs;x.receiveShadow=rs;return x};
@@ -599,7 +599,7 @@ function plaqueTex(i){const o=S.own[i],p=S.players[o],[c,x]=mk(256,312);
   x.fillStyle='#fff';x.beginPath();x.arc(128,92,84,0,7);x.fill();x.strokeStyle=S.mort[i]?'#8a8a8a':p.c;x.lineWidth=8;x.stroke();x.drawImage(PORT[p.tk].c,48,12,160,160);
   x.fillStyle='#fff';rr(x,30,214,196,62,31);x.fill();x.fillStyle=S.mort[i]?'#666':p.c;x.textAlign='center';x.textBaseline='middle';
   x.font='700 30px Fredoka';x.fillText(S.mort[i]?'MORTGAGED':'RENT '+fmt(rent(i)),128,247);return tex(c)}
-function refresh(i){const t=tiles[i];while(t.deco.children.length)t.deco.remove(t.deco.children[0]);t.plq=null;if(!S||S.own[i]<0)return;
+function refresh(i){markSh();const t=tiles[i];while(t.deco.children.length)t.deco.remove(t.deco.children[0]);t.plq=null;if(!S||S.own[i]<0)return;
   const h=S.h[i],bz=-TD/2+.17;
   if(h===5){const m=mesh(hotelGeo,hotelMat);m.position.set(0,0,bz);t.deco.add(m)}
   else for(let k=0;k<h;k++){const m=mesh(houseGeo,houseMat);m.position.set(-.33+k*.22,0,bz);t.deco.add(m)}
@@ -658,7 +658,8 @@ function updateCage(){if(!S)return;const on=S.players.some(p=>p.jail&&!p.out);if
   if(on){cage.visible=true;PW.addBody(cageB);tween(650,e=>{const q=1-Math.pow(1-e,3);cage.position.y=CELL.y+(1-q)*3;cage.scale.set(1,.6+.4*q+Math.sin(e*Math.PI)*.08,1)})}
   else{PW.remove(cageB);tween(450,e=>{cage.position.y=CELL.y+e*3;cage.scale.setScalar(1-e*.5)}).then(()=>{if(!cageOn)cage.visible=false;cage.scale.setScalar(1)})}}
 const tokYaw=i=>ANG(sideOf(i))+Math.PI;
-function makeTokens(){tokens.forEach(t=>scene.remove(t));tokB.forEach(b=>PW.remove(b));
+function makeTokens(){markSh();return makeTokens0()}
+function makeTokens0(){tokens.forEach(t=>scene.remove(t));tokB.forEach(b=>PW.remove(b));
   tokens=S.players.map((p,pi)=>{const g=tokenModel(p.tk);g.scale.setScalar(TS);g.position.copy(tokPos(pi,p.pos));g.quaternion.setFromAxisAngle(Y,tokYaw(p.pos));g.visible=!p.out;scene.add(g);return g});
   tokB=S.players.map((p,pi)=>{const b=new CANNON.Body({mass:.18,material:mT,type:CANNON.Body.KINEMATIC});b.addShape(new CANNON.Box(new CANNON.Vec3(.2,.3,.2)));const t=tokens[pi];b.position.set(t.position.x,BY+.3,t.position.z);if(!p.out)PW.addBody(b);return b});
   makeSeats()}
@@ -666,7 +667,7 @@ function makeTokens(){tokens.forEach(t=>scene.remove(t));tokB.forEach(b=>PW.remo
 /* seats and cash stacks */
 let seats=[];const SEATA=[0,-Math.PI/2,Math.PI,Math.PI/2,-Math.PI*3/4,Math.PI/4],noteGeo=new THREE.BoxGeometry(1.5,.012,.75),SEATR=L+2.3;
 function makeSeats(){seats.forEach(s=>scene.remove(s.g));seats=S.players.map(p=>{const g=new THREE.Group();g.rotation.y=SEATA[p.j];const cash=new THREE.Group();cash.position.set(-.6,0,SEATR);g.add(cash);scene.add(g);return{g,cash,n:-1}});updateCash()}
-function updateCash(){if(!S)return;S.players.forEach((p,pi)=>{const s=seats[pi];if(!s)return;const n=p.out?0:Math.max(1,Math.min(16,Math.ceil(p.money/160)));if(n===s.n)return;s.n=n;
+function updateCash(){if(!S)return;S.players.forEach((p,pi)=>{const s=seats[pi];if(!s)return;const n=p.out?0:Math.max(1,Math.min(16,Math.ceil(p.money/160)));if(n===s.n)return;s.n=n;markSh();
   while(s.cash.children.length)s.cash.remove(s.cash.children[0]);const vals=[500,100,50,20,10,5,1];
   for(let k=0;k<n;k++){const v=vals[k%7],m=mesh(noteGeo,noteMat[v]);m.position.set((k%7)*.3,.008+Math.floor(k/7)*.03+(k%7)*.003,Math.floor(k/7)*-.2);m.rotation.y=(Math.random()-.5)*.1+(k%7)*.06;s.cash.add(m)}})}
 
@@ -1122,7 +1123,10 @@ cv.addEventListener('pointerup',e=>{if(!S||!down||Math.hypot(e.clientX-down[0],e
 
 /* ================= LOOP ================= */
 let lastT=performance.now(),lastTimer=0;
-let lastRaf=0;function loop(now){requestAnimationFrame(loop);lastRaf=performance.now();frame(now,true)}
+let lastRaf=0;const fq={t0:0,n:0,last:0,hold:0};
+function adaptRes(now){if(!fq.t0){fq.t0=now;fq.n=0;return}fq.n++;const el=now-fq.t0;if(el<1500)return;const ms=el/fq.n;fq.t0=now;fq.n=0;if(document.hidden||now<fq.hold)return;
+  let np=PXR;if(ms>21&&PXR>.75)np=Math.max(.75,PXR-.25);else if(ms<11.5&&PXR<PRMAX)np=Math.min(PRMAX,PXR+.25);
+  if(np!==PXR){PXR=np;R.setPixelRatio(PXR);resize();fq.hold=now+3000}}function loop(now){requestAnimationFrame(loop);lastRaf=performance.now();frame(now,true)}
 setInterval(()=>{if(document.hidden||performance.now()-lastRaf>400)frame(performance.now(),false)},200);
 function frame(now,draw){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
   for(let k=tw.length-1;k>=0;k--){const t=tw[k],p=Math.min(1,(now-t.t0)/t.ms);t.fn(p<1?p:1);if(p>=1){tw.splice(k,1);t.r()}}
@@ -1130,6 +1134,8 @@ function frame(now,draw){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
     if(performance.now()-physW>4000){for(let k=0;k<2400&&!(still()&&k>30);k++)PW.step(1/120);stillT=1}
     syncPhys();if((stillT>.35||physT>5)&&settleCb)settleCb()}
   if(!draw){if(S&&!S.over&&S.phase!=='order'&&S.turnEnds&&Date.now()>S.turnEnds&&NET.mode!=='client')forceEnd();return}
+  if(tw.length||phys)shDirty=2;if(shDirty>0){R.shadowMap.needsUpdate=true;shDirty--}
+  adaptRes(now);
   camGoal();const k=1-Math.exp(-dt*3.2);cam.position.lerp(gP,k);camLook.lerp(gL,k);cam.lookAt(camLook);
   flatT+=((camMode==='overview'?1:0)-flatT)*Math.min(1,dt*6);
   tiles.forEach(t=>{if(t.plq){t.plq.rotation.x=-flatT*Math.PI/2*.98;t.plq.position.y=.005}});
@@ -1173,7 +1179,7 @@ function netSync(){if(NET.mode!=='host'||!S||NET.stT)return;NET.stT=setTimeout(n
 function netFlush(){if(NET.mode!=='host'||!NET.room)return;clearTimeout(NET.stT);NET.stT=0;if(!S)return;NET.room.emit('st',packS()).catch(e=>console.warn('state',e&&e.message))}
 async function tossDice(o,d,ep){netFx({k:'dice',o:[o.x,o.y,o.z],d:[d.x,d.y,d.z]});const r=await A(ep,throwDice(o,d));netFx({k:'dv',f:r});return r}
 const FAX={1:[1,0,0],6:[-1,0,0],2:[0,1,0],5:[0,-1,0],3:[0,0,1],4:[0,0,-1]};
-function setFaces(f){if(!Array.isArray(f))return;f.slice(0,2).forEach((v,k)=>{const ax=FAX[v];if(!ax)return;const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...ax),Y).premultiply(new THREE.Quaternion().setFromAxisAngle(Y,Math.random()*6.28));
+function setFaces(f){if(!Array.isArray(f))return;markSh();f.slice(0,2).forEach((v,k)=>{const ax=FAX[v];if(!ax)return;const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...ax),Y).premultiply(new THREE.Quaternion().setFromAxisAngle(Y,Math.random()*6.28));
   const b=dB[k];b.quaternion.set(q.x,q.y,q.z,q.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);dice[k].quaternion.copy(q);dice[k].position.copy(b.position)})}
 let cDice={done:true,f:null};
 function endDice(c){if(c.ended)return;c.ended=1;setFaces(c.f);setTimeout(()=>{restoreTokens(false);if(camMode==='dice')camMode='follow';applyCam()},650)}
@@ -1296,7 +1302,8 @@ function resetTable(){$('win').classList.remove('show');uiReset();EP++;S=null;ch
   hlG.visible=false;while(pile.children.length)pile.remove(pile.children[0]);pileN=0;$('menu').innerHTML=$('pls').innerHTML='';$('act').classList.remove('show');$('auc').classList.remove('show');$('side').innerHTML='';lastMenu=null;$('timer').style.display='none';camMode='intro';cageOn=false;cage.visible=false;PW.remove(cageB)}
 $('again').onclick=()=>{if(NET.mode==='client'){$('win').classList.remove('show');return}resetTable();$('setup').classList.add('show');if(NET.mode==='host')emitLobby()};
 (()=>0)?.(()=>NET.mode==='solo'&&S&&!S.over?{S}:{});
-function start(d){$('load').style.opacity=0;setTimeout(()=>$('load').remove(),600);
+function trimShadows(){const v=new THREE.Vector3();scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh||!o.castShadow)return;o.getWorldPosition(v);if(Math.hypot(v.x,v.z)>15.5||v.y<-1.5)o.castShadow=false});markSh()}
+function start(d){trimShadows();$('load').style.opacity=0;setTimeout(()=>$('load').remove(),600);
   const s=d&&d.S;if(s&&s.own&&s.own.length===NT&&s.mort&&!s.over){S=s;prevMoney=S.players.map(p=>p.money);makeTokens();refreshAll();
     if(S.phase==='order'||!S.order.done){S.order={rolls:{},done:0};runOrder()}else{S.auc=null;if(!['pre','post'].includes(S.phase))S.phase=S.rolled?'post':'pre';playTurn(true)}}
   else $('setup').classList.add('show');
