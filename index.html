@@ -943,7 +943,7 @@ async function rollTurn(ep){const p=cur();const[a,b]=await rollDice(ep);S.last=a
   try{
   if(p.jail){if(a===b){p.jail=0;p.jt=0;sfxAll('jailout');toast(`Doubles! ${p.name} leaves jail`)}else if(++p.jt>=3){toast(`${p.name} must pay $50 to leave jail`);await owe(p,50,null,ep,'Jail fine');p.jail=0;p.jt=0;sfxAll('jailout')}else{toast(`${p.name} stays in jail`);return}}
   else if(a===b){if(++S.dbl>=3){toast('Three doubles in a row! Go to jail');await sendJail(p,ep);return}S.again=true}
-  await A(ep,wait(250));await walk(p,a+b,ep,true);await land(p,ep)}finally{busy=false}}
+  await A(ep,wait(250));await walk(p,a+b,ep);await land(p,ep)}finally{busy=false}}
 function payJail(p){if(p.money<50)return;sfxAll('jailout');pay(p,50,null);p.jail=0;p.jt=0;toast(`${p.name} paid $50 to leave jail`)}
 function useCard(p){if(!p.goj)return;sfxAll('jailout');p.goj--;p.jail=0;p.jt=0;toast(`${p.name} used a Get Out of Jail Free card`)}
 
