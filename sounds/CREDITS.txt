@@ -1,0 +1,63 @@
+LOLOPOLY sounds
+All cut from real recordings on freesound.org, released as CC0 (public domain).
+
+dice_shake.wav - mackxd
+  https://freesound.org/people/mackxd/sounds/529816
+  used in: shake
+Dice Rolling Sound - WOOD SURFACE - Christopherderp
+  https://freesound.org/people/Christopherderp/sounds/342202
+  used in: dhit1, dhit2, dhit3
+drop06.wav - newagesoup
+  https://freesound.org/people/newagesoup/sounds/339364
+  used in: build, dhit1, dhit2, dhit3, dhit4, dhit5, dhit6, land
+Dice_Roll.mp3 - schoman3
+  https://freesound.org/people/schoman3/sounds/506914
+  used in: dhit4, dhit5, dhit6, double
+Piece Placement.mp3 - el_boss
+  https://freesound.org/people/el_boss/sounds/546119
+  used in: step1, step3
+Puzzle piece placed on board - el_boss
+  https://freesound.org/people/el_boss/sounds/560698
+  used in: step2
+Piece Capture.mp3 - el_boss
+  https://freesound.org/people/el_boss/sounds/546120
+  used in: land
+cash register chching - disman
+  https://freesound.org/people/disman/sounds/728224
+  used in: buy, go, win
+shuffle.wav - deathpie
+  https://freesound.org/people/deathpie/sounds/19245
+  used in: pay
+Coin dropped on table 3 - HoseNoseSounds
+  https://freesound.org/people/HoseNoseSounds/sounds/510732
+  used in: bid, pay
+Piece Slide.mp3 - el_boss
+  https://freesound.org/people/el_boss/sounds/546118
+  used in: card
+cardsound32562 - memes_hodachy
+  https://freesound.org/people/memes_hodachy/sounds/554208
+  used in: card
+wood hammer, gavel, knock, pound, jury, court.mp3 - JohnsonBrandEditing
+  https://freesound.org/people/JohnsonBrandEditing/sounds/173941
+  used in: gavel
+Cash register - MaoDin204
+  https://freesound.org/people/MaoDin204/sounds/721774
+  used in: double, notify, sell
+es-stamp.wav - eddies2000
+  https://freesound.org/people/eddies2000/sounds/448474
+  used in: bankrupt, mortgage, unmortgage
+spilled coins - Norman_Hittle
+  https://freesound.org/people/Norman_Hittle/sounds/395824
+  used in: bankrupt, go, unmortgage, win
+Prison Cell Door sound effect.mp3 - endritprenku
+  https://freesound.org/people/endritprenku/sounds/613498
+  used in: jail, jailout
+Mechanical1.wav - BMacZero
+  https://freesound.org/people/BMacZero/sounds/94120
+  used in: jailout
+left mouse click - Gee-Jay
+  https://freesound.org/people/Gee-Jay/sounds/172503
+  used in: click
+Mouse Click - Sillyslimeball
+  https://freesound.org/people/Sillyslimeball/sounds/333575
+  used in: tick
