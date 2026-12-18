@@ -1585,8 +1585,10 @@ const SMAP={offer:'notify',turn:'notify',join:'notify'};for(const n of[...SONE,.
 /* these already sound like money moving, so the plain 'pay' sound is skipped right after them */
 const SMONEY=['buy','bid','pay','go','sell','build','mortgage','unmortgage','jailout','bankrupt'];
 const SVOL={click:.4,step:.5,land:.85,tick:.45,bid:.8,shake:.8,notify:.55,win:.8},SVAR={step:.09,bid:.07,card:.04,pay:.05,build:.05,dhit:.08,land:.04};
-function decodeS(n){const c=SND.ctx,b=SND.raw[n];if(!c||!b||SND.buf[n])return;SND.raw[n]=null;try{c.decodeAudioData(b,d=>{SND.buf[n]=d},()=>{})}catch(e){}}
-SFILE.forEach(n=>fetch('sounds/'+n+'.wav').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){SND.raw[n]=b;decodeS(n)}}).catch(()=>{}));
+function decodeS(n){const c=SND.ctx,b=SND.raw[n];if(!c||!b||SND.buf[n])return;SND.raw[n]=null;const bad=e=>{if(SND.buf[n])return;console.warn('sound',n,b.byteLength,e&&e.name);if(!SRETRY[n]){SRETRY[n]=1;setTimeout(()=>loadS(n),800)}};try{const q=c.decodeAudioData(b,d=>{SND.buf[n]=d},bad);if(q&&q.catch)q.catch(()=>{})}catch(e){bad(e)}}
+const SRETRY={};
+function loadS(n){fetch('sounds/'+n+'.wav').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){SND.raw[n]=b;decodeS(n)}}).catch(()=>{})}
+SFILE.forEach(loadS);
 function actx(){if(!SND.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SND.ctx=new C();SND.master=SND.ctx.createGain();SND.master.gain.value=.8;{const lim=SND.ctx.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=6;SND.master.connect(lim);lim.connect(SND.ctx.destination)};SFILE.forEach(decodeS)}if(SND.ctx.state==='suspended')SND.ctx.resume().catch(()=>{});return SND.ctx}
 addEventListener('pointerdown',()=>actx());addEventListener('keydown',()=>actx());
 function sfx(n,vol=1){let f=SMAP[n];if(!f||!SND.on)return;if(STAKE[f])f+=1+Math.floor(Math.random()*STAKE[f]);const c=actx();if(!c||c.state!=='running')return;const b=SND.buf[f];if(!b)return;if(SMONEY.includes(n))SND.last=performance.now();
@@ -1631,7 +1633,13 @@ function hostOffer(pi,m){const b=m.b|0,B=S.players[b];if(!B||B.out||b===pi)retur
       const need=Math.ceil((10-net)/10)*10;fxDo(net>-400&&S.players[pi].money-t.give.cash>=need?{k:'tres',to:pi,r:'ctr',need,n:B.name}:{k:'tres',to:pi,r:'dec',n:B.name})},1100);return}
   S.offer=t;render()}
 function fxDo(f){handleFx(f);netFx(f)}
-function netFx(f){if(NET.mode!=='host'||!NET.room)return;netFlush();NET.room.emit('fx',f).catch(()=>{})}
+function netFx(f){if(NET.mode!=='host'||!NET.room)return;netFlush();const s=JSON.stringify(f);
+  if(s.length<3500){NET.room.emit('fx',f).catch(()=>{});return}
+  /* one message may carry 4 KB at most, so a long dice throw goes in numbered parts */
+  const id=++partId,n=Math.ceil(s.length/3000);for(let i=0;i<n;i++)NET.room.emit('fx',{k:'part',id,i,n,d:s.slice(i*3000,i*3000+3000)}).catch(()=>{})}
+let partId=0,parts=null;
+function takePart(f){const n=num(f.n,1,30,1),i=num(f.i,0,29);if(i>=n||typeof f.d!=='string'||f.d.length>3000)return;if(!parts||parts.id!==f.id||parts.a.length!==n)parts={id:f.id,a:Array(n).fill(null)};
+  parts.a[i]=f.d;if(parts.a.some(x=>x===null))return;let m=null;try{m=JSON.parse(parts.a.join(''))}catch(e){}parts=null;if(m&&m.k!=='part')handleFx(m)}
 function netSync(){if(NET.mode!=='host'||!S||NET.stT)return;NET.stT=setTimeout(netFlush,70)}
 function netFlush(){if(NET.mode!=='host'||!NET.room)return;clearTimeout(NET.stT);NET.stT=0;if(!S)return;NET.room.emit('st',packS()).catch(e=>console.warn('state',e&&e.message))}
 async function tossDice(o,d,ep){const r=await A(ep,throwDice(o,d));netFx({k:'dv',f:r});return r}
@@ -1641,6 +1649,7 @@ function setFaces(f){if(!Array.isArray(f))return;markSh();f.slice(0,2).forEach((
 let cDice={done:true,f:null};
 function endDice(c){if(c.ended)return;c.ended=1;if(!c.played)setFaces(c.f);setTimeout(()=>{restoreTokens(false);if(camMode==='dice')camMode='follow';applyCam()},800)}
 function handleFx(f){if(!f||typeof f!=='object')return;
+  if(f.k==='part'){if(NET.mode==='client')takePart(f);return}
   if(f.k==='toast'){if(NET.mode==='client')showToast(String(f.m!=null&&f.p===hIdx()?f.m:f.s).slice(0,160));return}
   if(f.k==='build'){if(S)animBuild(f.i|0);return}
   if(f.k==='pile'){addToPile(Math.max(0,Math.min(5000,f.v|0)));return}
