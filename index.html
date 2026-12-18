@@ -408,7 +408,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fmt=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* a fair pick from 0 to n-1, from the computer's own random source: every number has exactly the same chance */
+const luck=n=>{const a=new Uint32Array(1),top=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=top);return a[0]%n};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=luck(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ================= DATA (classic prices) ================= */
 const G={brown:'#8a4b26',cyan:'#a5d3ee',pink:'#d63a92',orange:'#f2892b',red:'#e62a2c',yellow:'#f6d935',green:'#2a8f6b',blue:'#2456c4'};
@@ -900,7 +902,11 @@ function stepDP(now){const P=DP;if(!P||P.n<1)return;const e=Math.max(0,(now-P.t0
 function showSum(){const a=faceUp(dB[0]),b=faceUp(dB[1]),e=$('dsum');e.innerHTML=`<i>${a} + ${b}</i>${a+b}`;placeSum(1);e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}
 const sumV=new THREE.Vector3();
 function placeSum(force){const e=$('dsum');if(!force&&!e.classList.contains('go'))return;sumV.copy(dice[0].position).add(dice[1].position).multiplyScalar(.5);sumV.y+=.75;sumV.project(cam);e.style.left=(sumV.x*.5+.5)*innerWidth+'px';e.style.top=(-sumV.y*.5+.5)*innerHeight+'px'}
-function throwDice(origin,dir){let r=null;for(let t=0;t<40;t++){r=simThrow(origin,dir);if(r.ok)break}netFx({k:'dice',fr:r.fr});return playDice(r.fr).then(()=>r.f)}
+/* The numbers are drawn by luck alone, not by the way the dice are thrown. A cube rolls the same whichever
+   number is painted on each side, so each die is turned in its frame from the first moment to show its number. */
+function fairFaces(r){r.f=r.f.map((was,k)=>{const now=1+luck(6),c=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...FAX[now]),new THREE.Vector3(...FAX[was])),q=new THREE.Quaternion(),f=r.fr;
+  for(let a=k*7;a<f.length;a+=14){q.set(f[a+3],f[a+4],f[a+5],f[a+6]).normalize().multiply(c);f[a+3]=Math.round(q.x*1e4);f[a+4]=Math.round(q.y*1e4);f[a+5]=Math.round(q.z*1e4);f[a+6]=Math.round(q.w*1e4)}return now})}
+function throwDice(origin,dir){let r=null;for(let t=0;t<40;t++){r=simThrow(origin,dir);if(r.ok)break}fairFaces(r);netFx({k:'dice',fr:r.fr});return playDice(r.fr).then(()=>r.f)}
 function stopPhys(){if(DP){const r=DP.res;DP=null;phys=false;r()}restoreTokens(true)}
 function restoreTokens(instant){if(!S)return;tokens.forEach((t,k)=>{const b=tokB[k];if(!b)return;b.type=CANNON.Body.KINEMATIC;b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
   const p=S.players[k],goal=tokPos(k,p.pos),q=new THREE.Quaternion().setFromAxisAngle(Y,tokYaw(p.pos));
@@ -1368,7 +1374,7 @@ async function runOrder(){const ep=++EP;S.phase='order';camMode='order';render()
       if(p.bot)await A(ep,wait(600));else{const tm=setTimeout(()=>pick('roll'),25000);try{await choose(ep)}finally{clearTimeout(tm)}}
       busy=true;render();const[a,b]=await tossDice(new THREE.Vector3(-.4,2,6.2),new THREE.Vector3(0,0,-1),ep);busy=false;
       S.order.rolls[p.j]=a+b;restoreTokens(false);render();await A(ep,wait(700))}
-    const r=S.order.rolls;S.players.sort((a,b)=>r[b.j]-r[a.j]||a.j-b.j);S.order.done=1;S.turn=0;
+    const r=S.order.rolls;/* equal rolls: luck decides, not who joined first */shuffle(S.players).sort((a,b)=>r[b.j]-r[a.j]);S.order.done=1;S.turn=0;
     makeTokens();refreshAll();render();toast(`${S.players[0].name} goes first`);await A(ep,wait(1600));
     S.phase='pre';render();playTurn()}catch(e){if(e!==ABORT)console.error(e)}}
 
