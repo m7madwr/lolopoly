@@ -1,18 +1,27 @@
 LOLOPOLY sounds
-All cut from real recordings on freesound.org, released as CC0 (public domain).
+All cut from real recordings released as CC0 (public domain), from freesound.org and the Internet Archive.
 
-dice_shake.wav - mackxd
-  https://freesound.org/people/mackxd/sounds/529816
-  used in: shake
-Dice Rolling Sound - WOOD SURFACE - Christopherderp
-  https://freesound.org/people/Christopherderp/sounds/342202
-  used in: dhit1, dhit2, dhit3
-drop06.wav - newagesoup
-  https://freesound.org/people/newagesoup/sounds/339364
-  used in: build, dhit1, dhit2, dhit3, dhit4, dhit5, dhit6, land
 Dice_Roll.mp3 - schoman3
   https://freesound.org/people/schoman3/sounds/506914
-  used in: dhit4, dhit5, dhit6, double
+  used in: dhit1, dhit2, dhit3, double
+Dice Rolling Sound - WOOD SURFACE - Christopherderp
+  https://freesound.org/people/Christopherderp/sounds/342202
+  used in: dhit4
+Men Exclaiming (R07-35) - USC Cinema / Sunset Editorial sound library
+  https://archive.org/details/Red_Library_Crowds_Men
+  used in: aww1, aww2
+Up Close Boos (R07-17) - USC Cinema / Sunset Editorial sound library
+  https://archive.org/details/Red_Library_Crowds_Indoor_2
+  used in: aww2
+Small Group Cheering and Clapping (R02-15) - USC Cinema / Sunset Editorial sound library
+  https://archive.org/details/Red_Library_Crowds_Indoor_2
+  used in: yay1, yay2, yay3
+Clapping and Whooping (R15-62) - USC Cinema / Sunset Editorial sound library
+  https://archive.org/details/Red_Library_Crowds_Indoor_2
+  used in: yay2
+Small Crowd Cheering (R02-03) - USC Cinema / Sunset Editorial sound library
+  https://archive.org/details/Red_Library_Crowds_Indoor_2
+  used in: yay3
 Piece Placement.mp3 - el_boss
   https://freesound.org/people/el_boss/sounds/546119
   used in: step1, step3
@@ -22,6 +31,9 @@ Puzzle piece placed on board - el_boss
 Piece Capture.mp3 - el_boss
   https://freesound.org/people/el_boss/sounds/546120
   used in: land
+drop06.wav - newagesoup
+  https://freesound.org/people/newagesoup/sounds/339364
+  used in: build, land
 cash register chching - disman
   https://freesound.org/people/disman/sounds/728224
   used in: buy, go, win
