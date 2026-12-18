@@ -286,6 +286,15 @@ body:has(#ovw.show) #pls{display:none}body:has(#trade.show) #top,body:has(#trade
 #tmsg{background:#fff;color:#22201e;font-weight:700;font-size:calc(32*var(--u));border-radius:calc(18*var(--u));padding:calc(22*var(--u)) calc(44*var(--u));box-shadow:0 calc(14*var(--u)) calc(40*var(--u)) rgba(40,10,0,.45),inset 0 0 0 6px #fff,inset 0 0 0 calc(8*var(--u)) var(--gold2);z-index:6}
 #mng .deed{font-size:calc(15*var(--u));margin:auto}
 @media(max-height:820px){.card .mrh{display:none}}
+#afkB{position:fixed;top:62px;left:12px;z-index:26;border:0;border-radius:999px;background:rgba(255,255,255,.93);box-shadow:var(--soft);padding:9px 17px;font:600 15px Jost,system-ui,sans-serif;color:#33302c;cursor:pointer;min-height:40px}#afkB[hidden]{display:none}#afkB.on{background:var(--me);color:#fff}#afkB:disabled{cursor:default;color:#77716a}#afkB small{font-size:12px;font-weight:500}
+body:has(#trade.show) #afkB,body:has(#inv.show) #afkB,body:has(#ovw.show) #afkB{visibility:hidden}
+.pl .afk{position:absolute;top:calc(30*var(--u));left:50%;transform:translateX(-50%);z-index:1;background:#33302c;color:#fff;font-weight:700;border-radius:999px;padding:1px calc(10*var(--u));font-size:calc(15*var(--u))}
+#ttm{display:none;position:fixed;top:calc(14*var(--u));left:50%;transform:translateX(-50%);z-index:40;align-items:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.96);padding:2px calc(14*var(--u)) 2px 6px;font:600 calc(20*var(--u)) Jost,system-ui,sans-serif;color:#2b2a28;box-shadow:var(--soft);pointer-events:none;white-space:nowrap}#ttm img{width:calc(38*var(--u));height:calc(38*var(--u))}#ttm .t{background:#2b2a28;color:#fff;border-radius:999px;padding:0 calc(10*var(--u));font-variant-numeric:tabular-nums}#ttm .t.low{background:#e53935}
+#nm.need{border-color:#e0352b!important;animation:need .35s}#nm.need::placeholder{color:#e0352b;opacity:1}@keyframes need{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#goT{position:fixed;left:50%;top:calc(96*var(--u));transform:translateX(-50%);z-index:30;border:4px solid #fff;border-radius:999px;background:var(--me);color:#fff;font:800 calc(32*var(--u))/1 Jost,system-ui,sans-serif;padding:calc(10*var(--u)) calc(12*var(--u)) calc(12*var(--u)) calc(30*var(--u));box-shadow:0 6px 18px rgba(40,10,0,.4);cursor:pointer;white-space:nowrap;animation:goT 1.1s ease-in-out infinite alternate}#goT[hidden]{display:none}#goT span{display:inline-block;background:#fff;color:#2b2a28;border-radius:999px;padding:calc(5*var(--u)) calc(18*var(--u)) calc(7*var(--u));margin-left:calc(12*var(--u));font-size:calc(24*var(--u))}@keyframes goT{to{transform:translateX(-50%) scale(1.06)}}
+body:has(#trade.show) #ttm{display:flex}
+#mfx .mf{position:fixed;z-index:8;pointer-events:none;font:800 calc(40*var(--u))/1 Jost,system-ui,sans-serif;color:#2fae55;-webkit-text-stroke:calc(7*var(--u)) #fff;paint-order:stroke fill;filter:drop-shadow(0 3px 5px rgba(40,10,0,.45));white-space:nowrap;animation:mf 1.9s ease-out forwards}#mfx .mf.dn{color:#e0352b}
+@keyframes mf{0%{transform:translate(-50%,-20%) scale(.5);opacity:0}14%{transform:translate(-50%,-105%) scale(1.12);opacity:1}24%{transform:translate(-50%,-110%) scale(1)}70%{opacity:1}100%{transform:translate(-50%,-260%) scale(1);opacity:0}}
 /* phones */
 @media(max-width:760px){:root{--u:1px}#timer{margin-top:50px}.menu{left:10px;top:auto;bottom:158px;width:min(230px,62vw);gap:6px}.mb{min-height:40px;font-size:17px;padding:0 11px}.mb svg{width:24px;height:24px}.mb .badge{font-size:15px;line-height:22px}
  #pls,#pls.many{gap:6px;width:calc(100vw - 10px);justify-content:center;flex-wrap:wrap;bottom:26px}.pl,#pls.many .pl{width:calc(33.3% - 6px);max-width:128px}.pl img,#pls.many .pl img{width:50px;height:50px;margin-bottom:-9px}.pl .nm,#pls.many .pl .nm{font-size:14px;padding:3px 6px;border-width:2px}.pl .mo,#pls.many .pl .mo{font-size:15px;margin:0}.fl{top:20px;font-size:19px}#say{font-size:13px;bottom:4px}
@@ -294,7 +303,7 @@ body:has(#ovw.show) #pls{display:none}body:has(#trade.show) #top,body:has(#trade
  #inv .ovh{top:56px;height:56px}.who{height:48px;font-size:19px;gap:10px;width:46vw}.who img{width:48px;height:48px}.half,.half.l{height:36px;font-size:13px;top:62px;padding:0 10px;gap:6px}.half .key{width:24px;height:24px;font-size:13px;border-width:2px}.ovt{top:98px;right:0;font-size:15px;min-width:120px}.ovt i{height:15px;vertical-align:-2px}
  .invb{inset:190px 8px 120px;gap:14px;flex-direction:column;overflow:auto;justify-content:flex-start}.cg{max-width:100%;max-height:none;gap:9px}.cg .deed,.cg.m .deed,.cg.s .deed{font-size:6.2px}.bills{width:170px;height:330px;margin-bottom:34px}.tot{font-size:20px}.dcs{display:none}.empty{font-size:20px}.dk{font-size:18px}.foot{bottom:20px}#zc #zBack{bottom:22px}
  .tp,.ts.r .tp{top:62px;width:47vw;height:50px;padding:0 6px;gap:6px}.tp img{height:44px}.tp b{font-size:15px}.tp span{font-size:15px}.tp .key{display:none}.tab{font-size:18px}.tt{gap:34px 8px;bottom:38vh;left:6%;right:3%}.ts.r .tt{left:3%;right:6%}.tt .deed,.tt.m .deed{font-size:6.4px}.tt.s .deed{font-size:4.8px}.cs,.tt.m .cs{--w:62px}.tt.s .cs{--w:48px}.tt .amt,.tt.s .amt{font-size:13px;padding:0 8px;bottom:calc(100% + 5px)}.tt>.oe{font-size:17px}.tt>.oe .key{display:none}#tmenu,#tmenu.r{bottom:74px}#tmenu.r{right:10px}#tst{font-size:13px;bottom:12px}.ed .ts.l .tt,.rv .ts.r .tt{left:6%;right:3%}#tmsg{font-size:20px;padding:14px 24px;width:max-content;max-width:88vw}
- #mng .deed{display:none}#ytb,#dbl{font-size:32px}
+ #mng .deed{display:none}#ytb,#dbl{font-size:32px}#afkB{top:12px;left:148px}#afkB small{display:none}#ttm{font-size:14px;max-width:72vw;top:10px}#ttm img{width:26px;height:26px}#goT{font-size:22px;top:auto;bottom:92px}#goT span{font-size:17px}
  body:has(#auc.show) #side{display:none}#ahelp{bottom:auto;top:250px}#ahelp button{font-size:16px;bottom:-15px;padding:2px 18px 3px}.tt.m .deed{font-size:4.7px}.tt.m .cs{--w:42px}.tt.xs .deed{font-size:3.4px}.tt .goj{width:84px;height:56px;font-size:8px;outline-offset:-4px}}
 </style>
 </head>
@@ -330,7 +339,7 @@ body:has(#ovw.show) #pls{display:none}body:has(#trade.show) #top,body:has(#trade
   <img class="mrh" src="img/mr_like.webp" alt="">
   <h2>LOLOPOLY</h2>
   <p>Buy streets, build houses and hotels, trade and bankrupt your rivals.</p>
-  <label for="nm">Your name</label><input id="nm" value="You" maxlength="12">
+  <label for="nm">Your name</label><input id="nm" value="" placeholder="Your name" maxlength="12" autocomplete="off">
   <label id="tkL">Your token</label><div id="tkGrid" class="tkg" role="group" aria-labelledby="tkL"></div>
   <div id="sSolo"><label for="nb">Computer opponents</label>
   <select id="nb"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
@@ -348,8 +357,8 @@ body:has(#ovw.show) #pls{display:none}body:has(#trade.show) #top,body:has(#trade
 </div></div>
 <div class="ov modal" id="win"><div class="card"><img class="mrh" id="wmr" src="img/mr_cash.webp" alt=""><h2 id="wtext"></h2><p id="wsub"></p><div class="row"><button class="btn" id="again">New game</button></div></div></div>
 <div id="gpuw" role="status"><button type="button" aria-label="Close" onclick="this.parentNode.style.display='none'">×</button><b>Your browser is not using your graphics card</b>, so the game will be slow. Turn on <b>“Use graphics acceleration when available”</b> in your browser settings (Settings → System), then restart the browser.</div><div id="fps"></div>
-<div id="dsum" aria-hidden="true"></div><div id="dbl" aria-hidden="true">DOUBLE!</div><div id="ytb" aria-hidden="true">YOUR TURN</div><button type="button" id="quitB" hidden>✕ Leave game</button>
-<div class="ov modal" id="quitM"><div class="card"><h2>Leave the game?</h2><p>You will go bankrupt. Your money goes to the bank and your properties are auctioned to the other players one by one. You can keep watching.</p><div class="row"><button class="btn alt" id="quitNo">Stay</button><button class="btn" id="quitYes" style="background:#e04a3a">Leave game</button></div></div></div><div id="dpad"><button type="button" data-k="u" aria-label="Walk up">▲</button><button type="button" data-k="l" aria-label="Walk left">◀</button><button type="button" data-k="r" aria-label="Walk right">▶</button><button type="button" data-k="d" aria-label="Walk down">▼</button></div><button type="button" id="snd" aria-label="Sound on" title="Sound">🔊</button>
+<div id="dsum" aria-hidden="true"></div><div id="dbl" aria-hidden="true">DOUBLE!</div><div id="ytb" aria-hidden="true">YOUR TURN</div><button type="button" id="quitB" hidden>✕ Leave game</button><button type="button" id="afkB" hidden></button><div id="mfx" aria-hidden="true"></div><div id="ttm" aria-hidden="true"></div><button type="button" id="goT" hidden></button>
+<div class="ov modal" id="quitM"><div class="card"><h2>Leave the game?</h2><p>You will go bankrupt. Your money goes to the bank and your properties are auctioned to the other players one by one. You can keep watching.</p><div class="row"><button class="btn alt" id="quitNo">Stay</button><button class="btn" id="quitYes" style="background:#e04a3a">Leave game</button></div></div></div><div class="ov modal" id="bkM"><div class="card"><h2>Declare bankruptcy?</h2><p id="bkT"></p><div class="row"><button class="btn alt" id="bkNo">Cancel</button><button class="btn" id="bkYes" style="background:#e04a3a">Go bankrupt</button></div></div></div><div id="dpad"><button type="button" data-k="u" aria-label="Walk up">▲</button><button type="button" data-k="l" aria-label="Walk left">◀</button><button type="button" data-k="r" aria-label="Walk right">▶</button><button type="button" data-k="d" aria-label="Walk down">▼</button></div><button type="button" id="snd" aria-label="Sound on" title="Sound">🔊</button>
 <div id="load">Setting up the table…</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -375,29 +384,33 @@ const room={
   peers:snap,onPeers:f=>{ph.push(f);setTimeout(()=>f({peers:snap(),joined:snap(),left:[],updated:[]}));return()=>{}},
   connected:()=>isHost||!!(hostConn&&hostConn.open),onConnection:f=>{setTimeout(()=>f(room.connected()));return()=>{}}};
 function showRoom(){const set=()=>{const c=document.getElementById('roomCode');if(!c)return setTimeout(set,200);c.textContent=LOLO.code;document.getElementById('roomBox').hidden=false;status('Send the invite link or the code to your friends.')};set()}
-function startHost(tries=0){const c=[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
-  const peer=new Peer(PRE+c);
-  peer.on('open',()=>{myPeer=peer.id;LOLO.code=c;LOLO.link=base()+'?room='+c;showRoom();ready(room)});
-  peer.on('error',e=>{if(e.type==='unavailable-id'&&tries<5){peer.destroy();startHost(tries+1);return}
+/* leaving the page frees the room at once, so a refresh can take it back */
+const bye=p=>{addEventListener('pagehide',()=>{try{p.destroy()}catch(e){}})};addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+const ses=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}return null};
+function startHost(tries=0){const old=/^[A-Z2-9]{5}$/.test(ses('lolo_room')||'')?ses('lolo_room'):'';const c=old||[...crypto.getRandomValues(new Uint8Array(5))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
+  const peer=new Peer(PRE+c);bye(peer);
+  peer.on('open',()=>{myPeer=peer.id;LOLO.code=c;ses('lolo_room',c);LOLO.link=base()+'?room='+c;showRoom();ready(room)});
+  peer.on('error',e=>{if(e.type==='unavailable-id'&&tries<40){peer.destroy();if(old){status('Getting your room back…');if(tries>=34)ses('lolo_room',null);setTimeout(()=>startHost(tries+1),1500)}else startHost(tries+1);return}
     status(e.type==='network'||e.type==='server-error'||e.type==='socket-error'?'Online play is not reachable right now. You can still play against the computer.':'Connection problem ('+e.type+').');ready(room)});
   peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
   peer.on('connection',c=>{c.on('open',()=>{remote[c.peer]={c,info:info(c.peer)};fire([remote[c.peer].info],[],[])});
     c.on('data',m=>{const r=remote[c.peer];if(!r||!m||m.t!=='pr'||!m.p||typeof m.p!=='object')return;try{if(JSON.stringify(m.p).length>8000)return}catch(e){return}r.info={...r.info,presence:m.p,updatedAt:Date.now()};fire([],[],[r.info])});
     const gone=()=>{const r=remote[c.peer];if(r&&r.c===c){delete remote[c.peer];fire([],[r.info],[])}};c.on('close',gone);c.on('error',gone)})}
-function startClient(){const peer=new Peer();status('Connecting to room '+code+'…');ready(room);
-  const connect=()=>{if(peer.destroyed)return;const c=peer.connect(PRE+code,{reliable:true});hostConn=c;
-    c.on('open',()=>{status('Connected to room '+code+'. Waiting for the host…');try{c.send({t:'pr',p:pres})}catch(e){}});
+function startClient(){const peer=new Peer();bye(peer);status('Connecting to room '+code+'…');ready(room);
+  const connect=()=>{if(peer.destroyed)return;const c=peer.connect(PRE+code,{reliable:true});if(!c){setTimeout(connect,2500);return}hostConn=c;
+    setTimeout(()=>{if(hostConn===c&&!c.open){hostConn=null;try{c.close()}catch(e){}connect()}},12000);
+    c.on('open',()=>{if(hostConn!==c)return;LOLO.lost&&LOLO.lost(false);status('Connected to room '+code+'. Waiting for the host…');try{c.send({t:'pr',p:pres})}catch(e){}});
     c.on('data',m=>{if(m&&m.t==='ev'&&typeof m.topic==='string')deliver(m.topic,m.data,'host',false)});
-    c.on('close',()=>{if(hostConn!==c)return;status('Lost the connection to the host. Trying again…');setTimeout(connect,2500)})};
+    c.on('close',()=>{if(hostConn!==c)return;hostConn=null;LOLO.lost&&LOLO.lost(true);status('Lost the connection to the host. Trying again…');setTimeout(connect,2500)})};
   peer.on('open',()=>{myPeer=peer.id;connect()});
-  peer.on('error',e=>{if(e.type==='peer-unavailable'){status('Room '+code+' was not found. Check the code, or ask the host to open the game. Trying again…');setTimeout(connect,5000)}else status('Connection problem ('+e.type+').')});
+  peer.on('error',e=>{if(e.type==='peer-unavailable'){status('Room '+code+' was not found. Check the code, or ask the host to open the game. Trying again…');hostConn=null;setTimeout(connect,2500)}else status('Connection problem ('+e.type+').')});
   peer.on('disconnected',()=>{setTimeout(()=>{try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)})}
 function boot(){if(typeof Peer!=='function'){status('Could not load the online library. You can still play against the computer.');ready(null);return}isHost?startHost():startClient()}
 window.claude={use:n=>n==='room'?roomP:n==='user'?Promise.resolve({isOwner:async()=>isHost}):Promise.resolve(null)};
 document.readyState==='loading'?addEventListener('DOMContentLoaded',boot):boot();
 addEventListener('DOMContentLoaded',()=>{
   const cp=document.getElementById('copyLink');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(LOLO.link);cp.textContent='Link copied!'}catch(e){prompt('Copy this invite link:',LOLO.link)}setTimeout(()=>cp.textContent='Copy invite link',1800)};
-  const go=()=>{const v=(document.getElementById('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(v)location.href=base()+'?room='+v};
+  const go=()=>{const v=(document.getElementById('codeIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(v){ses('lolo_game',null);location.href=base()+'?room='+v}};
   const b=document.getElementById('codeGo');if(b){b.onclick=go;document.getElementById('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
   const lb=document.getElementById('leaveRoom');if(lb)lb.onclick=()=>location.href=base()});
 })();
@@ -422,7 +435,7 @@ const T=[{t:'go',n:'GO'},P('Old Souq Lane','brown',60,R1,50),{t:'chest',n:'Treas
 {t:'park',n:'Free Parking'},P('Pearl Street','red',220,R9,150),{t:'luck',n:'Chance'},P('Amber Avenue','red',220,R9,150),P('Sultan Avenue','red',240,R10,150),RR('Coast Railroad'),P('Sand Dune Drive','yellow',260,R11,150),P('Lantern Avenue','yellow',260,R11,150),U('Water Works','w'),P('Saffron Gardens','yellow',280,R12,150),
 {t:'gojail',n:'Go To Jail'},P('Crown Avenue','green',300,R13,200),P('Emerald Avenue','green',300,R13,200),{t:'chest',n:'Treasure Chest'},P('Royal Gardens','green',320,R14,200),RR('Express Line'),{t:'luck',n:'Chance'},P('Skyline Place','blue',350,R15,200),{t:'tax',n:'Luxury Tax',a:100},P('Golden Boulevard','blue',400,R16,200)];
 const deckTopM={};
-const NT=40,JAIL=10,TURN_MS=90000;
+const NT=40,JAIL=10,TURN_MS=180000;
 const PC=['#4673f5','#1f9a4a','#e04a3a','#c98a00','#8e44ad','#0f8fa3'],BOTN=['Salem','Noura','Fahad','Reem','Majed'];
 const grp=g=>T.map((d,i)=>d.g===g?i:-1).filter(i=>i>=0);
 const ownCount=(g,pi)=>grp(g).filter(j=>S.own[j]===pi).length;
@@ -904,7 +917,8 @@ const sumV=new THREE.Vector3();
 function placeSum(force){const e=$('dsum');if(!force&&!e.classList.contains('go'))return;sumV.copy(dice[0].position).add(dice[1].position).multiplyScalar(.5);sumV.y+=.75;sumV.project(cam);e.style.left=(sumV.x*.5+.5)*innerWidth+'px';e.style.top=(-sumV.y*.5+.5)*innerHeight+'px'}
 /* The numbers are drawn by luck alone, not by the way the dice are thrown. A cube rolls the same whichever
    number is painted on each side, so each die is turned in its frame from the first moment to show its number. */
-function fairFaces(r){r.f=r.f.map((was,k)=>{const now=1+luck(6),c=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...FAX[now]),new THREE.Vector3(...FAX[was])),q=new THREE.Quaternion(),f=r.fr;
+function nextDice(){const d=()=>[1+luck(6),1+luck(6)],f=S&&S.nd||d();if(S)S.nd=d();return f}
+function fairFaces(r){const nd=nextDice();r.f=r.f.map((was,k)=>{const now=nd[k],c=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...FAX[now]),new THREE.Vector3(...FAX[was])),q=new THREE.Quaternion(),f=r.fr;
   for(let a=k*7;a<f.length;a+=14){q.set(f[a+3],f[a+4],f[a+5],f[a+6]).normalize().multiply(c);f[a+3]=Math.round(q.x*1e4);f[a+4]=Math.round(q.y*1e4);f[a+5]=Math.round(q.z*1e4);f[a+6]=Math.round(q.w*1e4)}return now})}
 function throwDice(origin,dir){let r=null;for(let t=0;t<40;t++){r=simThrow(origin,dir);if(r.ok)break}fairFaces(r);netFx({k:'dice',fr:r.fr});return playDice(r.fr).then(()=>r.f)}
 function stopPhys(){if(DP){const r=DP.res;DP=null;phys=false;r()}restoreTokens(true)}
@@ -990,7 +1004,7 @@ function camGoal(){const a=cam.aspect;
 let flatT=0;
 
 /* ================= GAME STATE ================= */
-const NET={mode:'solo',room:null,tok:'me',host:null,lob:null,acc:[],kick:[],pres:{},bind:{},seen:{},seq:0,q:[],stT:0,joined:false,myName:''};
+const NET={mode:'solo',room:null,tok:'me',host:null,lob:null,acc:[],kick:[],pres:{},bind:{},seen:{},secs:{},sec:'',born:Date.now(),seq:Date.now(),q:[],stT:0,joined:false,myName:''};
 let S=null,busy=false,EP=0;const ABORT={abort:1};
 const cur=()=>S.players[S.turn];
 const myId=()=>NET.mode==='solo'?'me':NET.tok;
@@ -1002,7 +1016,13 @@ const bz=()=>NET.mode!=='client'&&busy;
 const actText=a=>Array.isArray(a)&&S.players[a[0]]?(a[0]===hIdx()?'You are ':S.players[a[0]].name+' is ')+a[1]:'';
 const A=async(ep,pr)=>{const r=await pr;if(ep!==EP)throw ABORT;return r};
 let choiceRes=null,choiceRej=null;
-function choose(ep,who){if(who==null)who=S.auc?S.auc.ask:S.turn;return A(ep,new Promise((res,rej)=>{choiceRes=res;choiceRej=rej;S.wait=who;busy=false;lastMenu=null;render();if(S&&S.auto)setTimeout(()=>{if(S.auto&&choiceRes===res)pick(autoChoice())},650)}))}
+/* A refresh must change nothing. The game is written down at every moment it waits for somebody and at the start of
+   every turn, and the next dice are drawn before that, so a throw cut short by a refresh comes out the same again. */
+const ROOM=()=>window.LOLO?window.LOLO.code:'';
+const ses=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
+function keep(){if(!S||NET.mode==='client')return;if(S.over){ses('lolo_game',null);return}S.nd=S.nd||[1+luck(6),1+luck(6)];
+  ses('lolo_game',{v:1,m:NET.mode,acc:NET.acc,secs:NET.secs,left:Math.max(0,S.turnEnds-Date.now()),S})}
+function choose(ep,who){if(who==null)who=S.auc?S.auc.ask:S.turn;return A(ep,new Promise((res,rej)=>{choiceRes=res;choiceRej=rej;S.wait=who;busy=false;lastMenu=null;render();const on=()=>S&&(S.auto||S.players[who]&&S.players[who].afk);if(on())setTimeout(()=>{if(on()&&choiceRes===res)afkPlay()},650)}))}
 function pick(a){if(choiceRes){const r=choiceRes;choiceRes=choiceRej=null;if(S)S.wait=-1;r(a)}}
 function toast(s,mine,pi){showToast(mine!=null&&pi===hIdx()?mine:s);netFx({k:'toast',s,m:mine??null,p:pi??-1})}
 let toastT;function showToast(s){const e=$('toast');e.textContent=s;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2600)}
@@ -1039,6 +1059,7 @@ async function cardPay(p,amt,to,ep,why){amt=Math.round(amt);if(amt<=0||p.out)ret
   if(p.money>=0)return;
   if(p.bot){raise(p,0);if(p.money<0){bankrupt(p,to);if(p===cur())endBankrupt()}return}
   if(p===cur())await settleNeg(p,ep)}
+async function payEach(p,ep){while(S.due&&S.due.length){const q=S.players[S.due.shift()];if(!q.out)await cardPay(p,50,q,ep,'Chairman of the board')}}
 async function settleNeg(p,ep){const prev=S.phase;say('neg');S.debt={neg:1,amt:-p.money,to:p.negTo??-1,why:'Negative balance'};S.phase='debt';
   try{while(true){S.debt.amt=Math.max(0,-p.money);render();const a=await choose(ep);
     if(a==='paydebt'&&p.money>=0)break;
@@ -1207,7 +1228,7 @@ const CARDS={luck:[
  ['General repairs on all your property: pay $25 per house and $100 per hotel.',repairs(25,100)],
  ['Speeding fine. Pay $15.',async(p,ep)=>cardPay(p,15,null,ep,'Speeding fine')],
  ['Take a trip to North Line Railroad. If you pass GO, collect $200.',goTo(5)],
- ['You were elected chairman of the board. Pay each player $50.',async(p,ep)=>{for(const q of S.players)if(q!==p&&!q.out)await cardPay(p,50,q,ep,'Chairman of the board')}],
+ ['You were elected chairman of the board. Pay each player $50.',async(p,ep)=>{S.due=S.players.map((q,k)=>k).filter(k=>S.players[k]!==p);await payEach(p,ep)}],
  ['Your building loan matures. Collect $150.',async p=>gain(p,150)]],
  chest:[
  ['Advance to GO. Collect $200.',goTo(0)],
@@ -1288,24 +1309,23 @@ function billsFor(v){const out=[];for(const d of[500,100,50,20,10,5,1])while(v>=
 /* the bid lies on the street that is being sold */
 function pileHome(){if(!S||!S.auc)return;const s=sideOf(S.auc.i),c=toWorld(S.auc.i,0,-.33);pile.position.set(c.x,BY+.008,c.z);pile.rotation.y=ANG(s)+.05;pile.updateMatrixWorld(true)}
 const toPile=v=>pile.worldToLocal(v.clone()),NS=.95;
-/* the money on the street is always exactly the highest bid: the last bidder takes theirs back, the new one lays theirs down */
-function layBid(v,who,old){sfx('bid');pileHome();const out=pile.children.slice();
-  const back=old>=0&&S&&S.players[old]?toPile(seatPos(old)):null;out.forEach(m=>{const a=m.position.clone();m.userData.gone=1;tween(420,e=>{const q=ease(e);m.position.copy(a);if(back)m.position.lerp(back,q);m.position.y+=Math.sin(e*Math.PI)*.9;m.scale.setScalar(Math.max(.01,NS*(e>.7?1-(e-.7)/.3:1)))}).then(()=>pile.remove(m))});
-  const from=who>=0&&S&&S.players[who]?toPile(seatPos(who)):new THREE.Vector3(0,2.6,0),L0=billsFor(v),n=L0.length,step=Math.min(.17,.8/Math.max(1,n));
-  L0.forEach((d,k)=>{const m=mesh(noteGeo,noteMat[d]),u=k-(n-1)/2,x=u*step*.9,ry=-u*.06,z=u*step*.62,y=.012+k*.013;m.position.copy(from);m.visible=false;m.scale.setScalar(NS);pile.add(m);
-    setTimeout(()=>{if(m.userData.gone)return;m.visible=true;tween(460,e0=>{if(m.userData.gone)return;const e=ease(e0);m.position.set(from.x+(x-from.x)*e,from.y+(y-from.y)*e+Math.sin(e*Math.PI)*1.2,from.z+(z-from.z)*e);m.rotation.set(Math.sin(e*Math.PI)*.5,ry+(1-e)*2.4,Math.sin(e*Math.PI)*.35)})},140+k*55)})}
+/* the money stays on the street: every raise only adds its own notes on top, so the heap is always exactly the highest bid */
+function layBid(v,who){sfx('bid');pileHome();let on=pile.children.filter(m=>!m.userData.gone),sum=on.reduce((t,m)=>t+m.userData.v,0);
+  if(sum>v){on.forEach(m=>{m.userData.gone=1;pile.remove(m)});on=[];sum=0}
+  const from=who>=0&&S&&S.players[who]?toPile(seatPos(who)):new THREE.Vector3(0,2.6,0),n0=on.length,fr=q=>q-Math.floor(q)-.5;
+  billsFor(v-sum).forEach((d,j)=>{const k=n0+j,m=mesh(noteGeo,noteMat[d]),x=fr(k*.618+.5)*.62,z=fr(k*.382+.5)*.36,ry=fr(k*.77+.5)*.7,y=.012+Math.min(k,20)*.013+Math.max(0,k-20)*.006;m.userData.v=d;m.position.copy(from);m.visible=false;m.scale.setScalar(NS);pile.add(m);
+    setTimeout(()=>{if(m.userData.gone)return;m.visible=true;tween(460,e0=>{if(m.userData.gone)return;const e=ease(e0);m.position.set(from.x+(x-from.x)*e,from.y+(y-from.y)*e+Math.sin(e*Math.PI)*1.2,from.z+(z-from.z)*e);m.rotation.set(Math.sin(e*Math.PI)*.5,ry+(1-e)*2.4,Math.sin(e*Math.PI)*.35)})},40+j*55)})}
 function clearPile(won){const kids=pile.children.slice();if(!kids.length)return;const dest=won?toPile(BANK):null;
-  kids.forEach((m,k)=>{const a=m.position.clone();m.userData.gone=1;m.visible=true;setTimeout(()=>tween(560,e0=>{const e=ease(e0);m.position.copy(a);if(dest)m.position.lerp(dest,e);m.position.y+=Math.sin(e*Math.PI)*1.4;m.scale.setScalar(NS*(1-e*.8))}).then(()=>pile.remove(m)),k*40)})}
-async function auction(i,ep){const parts=[];for(let k=1;k<=S.players.length;k++){const x=(S.turn+k)%S.players.length;if(!S.players[x].out)parts.push(x)}
-  const au=S.auc={i,val:10,holder:-1,out:[],ask:-1,max:{}};S.phase='auction';
-  parts.forEach(x=>{if(S.players[x].bot)au.max[x]=botWants(S.players[x],i)});toast(`${T[i].n} goes to auction`);say('auction');const prevCam=camMode;if(camMode!=='overview')camMode='auction';
-  try{let k=0;
-    while(true){const act=parts.filter(x=>!au.out.includes(x));if(!act.length)break;if(au.holder>=0&&act.length===1&&act[0]===au.holder)break;
-      const b=parts[k%parts.length];k++;if(au.out.includes(b)||b===au.holder)continue;if(S.players[b].out){au.out.push(b);continue}
+  kids.forEach((m,k)=>{const a=m.position.clone();m.userData.gone=1;m.visible=true;setTimeout(()=>tween(560,e0=>{const e=ease(e0);m.position.copy(a);if(dest)m.position.lerp(dest,e);m.position.y+=Math.sin(e*Math.PI)*1.4;m.scale.setScalar(NS*(1-e*.8))}).then(()=>pile.remove(m)),k*Math.min(40,500/kids.length))})}
+async function auction(i,ep,was){let parts=[];for(let k=1;k<=S.players.length;k++){const x=(S.turn+k)%S.players.length;if(!S.players[x].out)parts.push(x)}
+  const au=S.auc=was||{i,val:10,holder:-1,out:[],ask:-1,max:{},k:0,parts};parts=au.parts;S.phase='auction';if(was&&au.holder>=0)layBid(au.val,au.holder);
+  if(!was){parts.forEach(x=>{if(S.players[x].bot)au.max[x]=botWants(S.players[x],i)});toast(`${T[i].n} goes to auction`);say('auction')}const prevCam=camMode;if(camMode!=='overview')camMode='auction';
+  try{while(true){keep();const act=parts.filter(x=>!au.out.includes(x));if(!act.length)break;if(au.holder>=0&&act.length===1&&act[0]===au.holder)break;
+      const b=parts[au.k%parts.length];if(au.out.includes(b)||b===au.holder){au.k++;continue}if(S.players[b].out){au.out.push(b);au.k++;continue}
       au.ask=b;render();const q=S.players[b];let a;
       if(q.bot){await A(ep,wait(550));const m=Math.min(au.max[b],q.money-40);a=au.val+5<=m?(au.val+50<=m*.45?'b50':au.val+20<=m*.7?'b20':au.val+10<=m*.85?'b10':'b5'):'wd'}
       else a=await choose(ep);
-      const inc={b5:5,b10:10,b20:20,b50:50,b100:100}[a];if(inc&&q.money>=au.val+inc){fxDo({k:'pile',v:au.val+inc,w:b,o:au.holder});au.val+=inc;au.holder=b}else{au.out.push(b);toast(`${q.name} withdrew`)}
+      au.k++;const inc={b5:5,b10:10,b20:20,b50:50,b100:100}[a];if(inc&&q.money>=au.val+inc){fxDo({k:'pile',v:au.val+inc,w:b});au.val+=inc;au.holder=b}else{au.out.push(b);toast(`${q.name} withdrew`)}
       render()}
     await A(ep,wait(450));au.ask=-1;if(au.holder>=0)au.sold=1;render();sfxAll('gavel');await A(ep,wait(950));fxDo({k:'pclear',w:au.holder});
     if(au.holder>=0&&!S.players[au.holder].out){const w=S.players[au.holder];sfxAll('buy');pay(w,au.val,null);S.own[i]=au.holder;refreshAll();bounce(i);toast(`${w.name} won ${T[i].n} for ${fmt(au.val)}`)}else toast('No bids. The bank keeps it.')}
@@ -1317,7 +1337,7 @@ async function rollDice(ep){busy=true;S.phase='rolling';render();camMode='dice';
   try{const r=await tossDice(o,d,ep);await A(ep,wait(800));restoreTokens(false);return r}finally{busy=false;camMode='follow'}}
 async function rollTurn(ep){const p=cur();const[a,b]=await rollDice(ep);S.last=a+b;S.rolled=true;S.again=false;toast(`${p.name} rolled ${a} + ${b} = ${a+b}`);if(a===b)fxDo({k:'double'});busy=true;render();
   try{
-  if(p.jail){if(a===b){unjail(p);sfxAll('jailout');toast(`Doubles! ${p.name} leaves jail`)}else if(++p.jt>=3){toast(`${p.name} must pay $50 to leave jail`);await owe(p,50,null,ep,'Jail fine');unjail(p);sfxAll('jailout')}else{toast(`${p.name} stays in jail`);return}}
+  if(p.jail){if(a===b){unjail(p);sfxAll('jailout');toast(`Doubles! ${p.name} leaves jail`)}else if(++p.jt>=3){toast(`${p.name} must pay $50 to leave jail`);S.aft=a+b;await owe(p,50,null,ep,'Jail fine');S.aft=0;unjail(p);sfxAll('jailout')}else{toast(`${p.name} stays in jail`);return}}
   else if(a===b){if(++S.dbl>=3){toast('Three doubles in a row! Go to jail');await sendJail(p,ep);return}S.again=true}
   await A(ep,wait(250));await walk(p,a+b,ep);await land(p,ep)}finally{busy=false}}
 function payJail(p){if(p.money<50)return;sfxAll('jailout');pay(p,50,null);unjail(p);toast(`${p.name} paid $50 to leave jail`)}
@@ -1339,33 +1359,56 @@ function unmortgage(i){const p=S.players[S.own[i]];sfxAll('unmortgage');pay(p,un
 async function humanTurn(ep){const p=cur();
   while(p.debts&&p.debts.length){const d=p.debts[0];const to=d.to>=0&&!S.players[d.to].out?S.players[d.to]:null;await settle(p,d.amt,to,ep,d.why);p.debts.shift()}
   if(p.money<0)await settleNeg(p,ep);
-  while(true){S.phase=S.rolled&&!S.again?'post':'pre';render();const a=await choose(ep);
+  while(true){S.phase=S.rolled&&!S.again?'post':'pre';if(S.phase==='pre'&&!S.turnEnds)S.turnEnds=Date.now()+TURN_MS;render();const a=await choose(ep);
     if(a==='end')return;if(a==='pay'){payJail(p);continue}if(a==='card'){useCard(p);continue}
     if(a==='roll'){if(S.rolled&&!S.again)continue;await rollTurn(ep);if(p.out)return}}}
 async function botTurn(ep){const p=cur(),pi=S.turn;await A(ep,wait(700));
-  while(!p.out){if(S.rolled&&!S.again)break;
+  while(!p.out){keep();if(S.rolled&&!S.again)break;
     if(p.jail){if(p.goj)useCard(p);else if(p.money>=400)payJail(p)}
     await rollTurn(ep);await A(ep,wait(350))}
-  if(p.out)return;let did=true;while(did){did=false;for(let i=0;i<NT;i++)if(canBuild(i,pi)&&p.money-T[i].hc>=300){const watch=camMode!=='overview';if(watch)focusTile(i);S.act=[pi,'building on '+T[i].n];render();await A(ep,wait(watch?700:250));build(i);fxDo({k:'build',i});did=true;await A(ep,wait(600))}}
+  if(p.out)return;let did=true;while(did){did=false;keep();for(let i=0;i<NT;i++)if(canBuild(i,pi)&&p.money-T[i].hc>=300){const watch=camMode!=='overview';if(watch)focusTile(i);S.act=[pi,'building on '+T[i].n];render();await A(ep,wait(watch?700:250));build(i);fxDo({k:'build',i});did=true;await A(ep,wait(600))}}
   if(S.focus>=0){unfocus();S.act=null;render()}
   for(let i=0;i<NT;i++)if(S.mort[i]&&S.own[i]===pi&&p.money-unmortV(i)>=500)unmortgage(i);
   await A(ep,wait(500))}
-async function playTurn(resume){if(!S||S.over)return;const ep=++EP;
-  S.auto=false;S.walking=false;S.debt=null;S.act=null;S.trading=null;S.offer=null;S.focus=-1;hlG.visible=false;if(!resume){S.rolled=false;S.again=false;S.dbl=0;S.bt={}}S.turnEnds=Date.now()+TURN_MS;if(camMode!=='overview')camMode='follow';if(view==='trade'||view==='manage'||inv&&inv.mode==='pick')closeAll();$('zoom').classList.remove('show');busy=false;render();
-  try{if(S.aucQ&&S.aucQ.length){await runAucQ(ep);S.auto=false;S.turnEnds=Date.now()+TURN_MS;render()}cur().bot?await botTurn(ep):await humanTurn(ep)}catch(e){if(e!==ABORT)console.error(e)}
+/* finishes what was going on when the page was refreshed */
+async function pickUp(R,ep){const p=cur();S.phase='moved';
+  if(R.au){S.phase='auction';await auction(R.au.i,ep,R.au);S.phase='moved'}
+  else if(R.ph==='buy'&&S.own[p.pos]<0)await buyOrAuction(p,p.pos,ep);
+  else if(R.ph==='draw'&&R.dk)await drawCard(p,R.dk,ep);
+  else if(R.ph==='debt'&&R.db&&!(p.debts&&p.debts.length)){const d=R.db;
+    if(d.neg){if(p.money<0)await settleNeg(p,ep)}else await settle(p,d.amt,d.to>=0&&!S.players[d.to].out?S.players[d.to]:null,ep,d.why);
+    if(S.aft){const n=S.aft;S.aft=0;unjail(p);await walk(p,n,ep);await land(p,ep)}
+    await payEach(p,ep)}
+  busy=false}
+async function playTurn(resume){if(!S||S.over)return;const ep=++EP,R=resume&&resume.ph?resume:null;
+  S.auto=false;S.walking=false;S.debt=null;S.act=null;S.trading=null;S.offer=null;S.focus=-1;hlG.visible=false;if(!resume){S.rolled=false;S.again=false;S.dbl=0;S.bt={};S.aft=0;S.due=null;S.no=[]}S.turnEnds=Date.now()+(R?Math.max(20000,Math.min(TURN_MS,R.left)):TURN_MS);if(R&&R.tr){S.trading=R.tr;S.offer=R.of;S.act=R.ac}if(camMode!=='overview')camMode='follow';if(view==='trade'||view==='manage'||inv&&inv.mode==='pick')closeAll();$('zoom').classList.remove('show');busy=false;if(cur().afk)cur().afu=1;if(!R)keep();render();
+  try{if(R)await pickUp(R,ep);if(S.aucQ&&S.aucQ.length){await runAucQ(ep);S.auto=false;S.turnEnds=Date.now()+TURN_MS;render()}cur().bot?await botTurn(ep):await humanTurn(ep)}catch(e){if(e!==ABORT)console.error(e)}
   if(ep!==EP)return;nextTurn()}
-function nextTurn(){if(S.over)return;S.turnEnds=0;let n=S.turn;do n=(n+1)%S.players.length;while(S.players[n].out);S.turn=n;S.phase='pre';render();setTimeout(()=>playTurn(),350)}
+/* AFK plays one turn for its owner; after it, they must play a whole turn themselves before it can be used again */
+function afkTurnOver(){const p=cur();if(p.afk||p.afu){const was=p.afk;p.afk=0;p.afu=0;p.acd=1;if(was)toast(`${p.name} is no longer AFK`,'AFK is over. Your next turn is yours to play.',S.turn)}else p.acd=0}
+function setAfk(pi,on){const p=S.players[pi];if(p.bot||p.out||S.over||!!p.afk===on||on&&p.acd)return;
+  if(!on){p.afk=0;toast(`${p.name} is back`);render();return}
+  p.afk=1;p.afu=S.turn===pi&&S.phase!=='order'?1:0;toast(`${p.name} is AFK`,'You are AFK. The game plays one turn for you.',pi);
+  const t=S.trading;if(t&&(t.a===pi||t.b===pi)){const o=t.a===pi?t.b:t.a;endOffer(o,pi,'afk')}else if(S.act&&S.act[0]===pi){S.act=null;if(S.focus>=0)unfocus()}
+  render();if(S.wait===pi&&choiceRes){const c=choiceRes;setTimeout(()=>{if(S&&p.afk&&choiceRes===c)afkPlay()},650)}}
+/* AFK never sells, mortgages or goes bankrupt: with too little cash it stops and waits for the player */
+function afkPlay(){const a=autoChoice();if(a)return pick(a);const p=cur();p.afk=0;p.afu=1;S.turnEnds=Date.now()+TURN_MS;toast(`${p.name} has to choose how to pay`,'AFK stopped: choose how to pay.',S.turn);render()}
+function nextTurn(){if(S.over)return;afkTurnOver();S.turnEnds=0;let n=S.turn;do n=(n+1)%S.players.length;while(S.players[n].out);S.turn=n;S.phase='pre';render();setTimeout(()=>playTurn(),350)}
 function autoChoice(){const p=cur();
   if(S.auc)return'wd';
-  if(S.phase==='debt'&&S.debt)return(S.debt.neg?p.money>=0:p.money>=S.debt.amt)?'paydebt':'bk';
+  if(p.afk){if(S.phase==='buy')return p.money>=T[p.pos].p?'buy':'auction'}
+  if(S.phase==='debt'&&S.debt)return(S.debt.neg?p.money>=0:p.money>=S.debt.amt)?'paydebt':null;
   if(S.phase==='draw')return'draw';
   if(S.phase==='buy'){const d=T[p.pos];return p.money-d.p>=150?'buy':'auction'}
   if(S.phase==='pre'){if(p.jail&&p.goj)return'card';return'roll'}
   return'end'}
-function forceEnd(){if(!S||S.over)return;S.turnEnds=0;S.auto=true;
-  toast(`${cur().name}'s time is up`,'Your time is up. Playing for you…',S.turn);
-  if(isMe(cur())&&(view!=='game'||$('zoom').classList.contains('show')))closeAll();
-  if(choiceRes)setTimeout(()=>{if(S.auto&&choiceRes)pick(autoChoice())},300)}
+/* time is up: the dice are thrown for the player and nothing else. Buying, paying, selling, ending the turn and bankruptcy are always their own choice */
+function forceEnd(){if(!S||S.over)return;const p=cur();S.turnEnds=0;if(p.bot||p.afk){render();return}
+  if(S.phase!=='pre'||S.wait!==S.turn||!choiceRes){toast(`${p.name}'s time is up`,'Your time is up. It is still your move.',S.turn);render();return}
+  S.trading=null;S.offer=null;S.act=null;if(S.focus>=0)unfocus();S.turnEnds=Date.now()+TURN_MS;
+  toast(`${p.name}'s time is up`,'Your time is up. The dice are thrown for you.',S.turn);
+  if(isMe(p)&&(view!=='game'||$('zoom').classList.contains('show')))closeAll();
+  pick('roll')}
 
 /* ================= TURN ORDER ================= */
 async function runOrder(){const ep=++EP;S.phase='order';camMode='order';render();
@@ -1400,7 +1443,7 @@ const IC=(()=>{const q=s=>`<svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg
  swap:q('<path fill="currentColor" d="M2 4.5 12.5 2.5 15 15.5c-1.5 4-4.5 6-9.5 5.5z"/><path d="M15 17 21.5 4.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>')}})();
 const mb=(id,label,icon,pri,extra='',dis)=>`<button class="mb${pri?' pri':''}" data-a="${id}" ${dis?'disabled':''}>${IC[pri&&!['buy','paydebt','acc'].includes(id)?'enter':icon]||''}<span>${label}</span>${extra}</button>`;
 function menuHTML(){if(!S||S.over||view!=='game')return'';const p=cur(),hi=hIdx(),me=S.players[hi];if(!me)return'';
-  if(S.auto&&S.phase!=='order'||me.out)return mb('inv','Inventory','inv')+mb('ovw','Board overview','board');
+  if(S.auto&&S.phase!=='order'||me.out||me.afk)return mb('inv','Inventory','inv')+mb('ovw','Board overview','board');
   if(S.phase==='order')return myPick()&&!bz()?mb('roll','Roll Dice','dice',1):'';
 
   if(S.walking&&p===me)return skipWalk?'':S.drv&&S.drv.p===hi?`<div class="mhint"><b>W A S D</b> or arrow keys: walk to <b>${esc(T[(S.drv.s+S.drv.n)%NT].n)}</b></div>`+mb('skip','Walk for me','end',1):mb('skip','Skip','end',1);
@@ -1419,18 +1462,29 @@ function aucHTML(){const a=S.auc,h=a.holder>=0?S.players[a.holder]:null,hi=hIdx(
 let ahOff=0;try{ahOff=+localStorage.getItem('lolo_ahelp')||0}catch(e){}$('ahHide').onclick=()=>{ahOff=1;try{localStorage.setItem('lolo_ahelp','1')}catch(e){}$('ahelp').classList.remove('show')};
 $('ovBack').innerHTML=$('invBack').innerHTML=IC.backk+' Back';$('invSel').innerHTML=IC.enter+' Select';
 let lastMenu=null;
-function syncMenu(){if(!S)return;const m=menuHTML();if(m!==lastMenu){$('menu').innerHTML=m;lastMenu=m}}
+/* while I look at the board or at somebody's cards, the game calls me when it waits for me; a click takes me back */
+function syncTurn(){const b=$('goT'),on=myPick()&&!S.over&&!(S.players[hIdx()]||{}).afk&&(view==='ovw'||view==='inv')&&!(TR&&TR.ovw),h=on?(S.auc?'Your bid':'Your turn'):'';if(on&&b.hidden&&sndTurn===S.turn)sfx('turn');b.hidden=!on;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h?`${h} <span>Play</span>`:''}}
+/* the table I hid is one click away while the trade goes on */
+const canWatch=()=>!!(S&&S.trading&&S.trading.give&&!S.over&&!TR&&view==='game'&&S.trading.by!==hIdx());
+function syncMenu(){if(!S)return;const m=menuHTML()+(canWatch()?mb('wtr','Trade','trade'):'');if(m!==lastMenu){$('menu').innerHTML=m;lastMenu=m}}
 let prevMoney=[],lastMe='';
-function render(){if(!S)return;updateCash();updateCage();netSync();
+/* the balance under a name runs from the old number to the new one */
+const moS=[];function moNow(pi,v){const n=performance.now(),q=moS[pi];if(!q){moS[pi]={a:v,b:v,t:0,ms:1};return v}const u=Math.min(1,(n-q.t)/q.ms),x=Math.round(q.a+(q.b-q.a)*(1-(1-u)**3));
+  if(q.b!==v){moS[pi]={a:x,b:v,t:n,ms:Math.min(1500,700+Math.abs(v-x)*1.2)};requestAnimationFrame(moTick);return x}return x}
+let moOn=0;function moTick(){if(moOn)return;moOn=1;const f=()=>{let go=false;if(S)S.players.forEach((p,pi)=>{const q=moS[pi],e=$('pls').children[pi],m=e&&e.querySelector('.mo');if(!q||!m)return;if(performance.now()-moS[pi].t<moS[pi].ms)go=true;const s=fmt(moNow(pi,p.money));if(m.textContent!==s)m.textContent=s});if(go)requestAnimationFrame(f);else moOn=0};f()}
+/* "-$10" rises from the name of whoever paid, "+$10" from whoever got it */
+const moLast=[];function moFly(pi,d){const n=performance.now(),at=moLast[pi]=Math.max(n,(moLast[pi]||0)+420);setTimeout(()=>{const c=S&&$('pls').children[pi],e=c&&c.querySelector('.nm');if(!e)return;const b=e.getBoundingClientRect();if(!b.width)return;
+  const f=document.createElement('div');f.className=d<0?'mf dn':'mf';f.textContent=(d<0?'-':'+')+fmt(Math.abs(d));f.style.left=b.left+b.width/2+'px';f.style.top=b.top+'px';$('mfx').appendChild(f);setTimeout(()=>f.remove(),2000)},at-n)}
+function render(){if(!S)return;if(choiceRes&&S.wait>=0||S.over)keep();updateCash();updateCage();netSync();
   if(S.offer&&S.offer.b===hIdx()&&S.offer.b>=0&&(!TR||!TR.incoming&&!TR.counter&&TR.mode==='wait'))openIncoming();
   else if(TR&&TR.incoming&&!(S.offer&&S.offer.b===hIdx()&&S.offer.k===TR.k))uiReset();
-  syncWatch();syncMenu();$('pls').classList.toggle('many',S.players.length>4);
+  if(!(S.phase==='debt'&&myPick()))$('bkM').classList.remove('show');checkTable();syncTurn();syncWatch();syncMenu();$('pls').classList.toggle('many',S.players.length>4);
   {const me=S.players[hIdx()],mc=me?me.c:'#4673f5';if(mc!==lastMe){lastMe=mc;document.documentElement.style.setProperty('--me',mc)}}
-  const aq=S.auc&&S.auc.ask>=0?S.auc.ask:S.turn;$('pls').innerHTML=S.players.map((p,pi)=>`<div class="pl${pi===aq&&S.phase!=='order'?' cur':''}${p.out||S.auc&&S.auc.out.includes(pi)?' out':''}" style="--c:${p.c}" data-p="${pi}"><img src="${portO(p.tk,p.c).url}" alt=""><div class="nm" style="color:${p.c}">${esc(p.name)}</div><div class="mo"${p.money<0?' style="color:#ff6b5b"':''}>${fmt(p.money)}</div>${S.trading&&(S.trading.a===pi||S.trading.b===pi)?'<span class="trd">⇄ TRADING</span>':''}${p.jail?'<span class="jl">JAIL</span>':''}</div>`).join('');
+  const aq=S.auc&&S.auc.ask>=0?S.auc.ask:S.turn;$('pls').innerHTML=S.players.map((p,pi)=>`<div class="pl${pi===aq&&S.phase!=='order'?' cur':''}${p.out||S.auc&&S.auc.out.includes(pi)?' out':''}" style="--c:${p.c}" data-p="${pi}"><img src="${portO(p.tk,p.c).url}" alt=""><div class="nm" style="color:${p.c}">${esc(p.name)}</div><div class="mo"${p.money<0?' style="color:#ff6b5b"':''}>${fmt(moNow(pi,p.money))}</div>${S.trading&&(S.trading.a===pi||S.trading.b===pi)?'<span class="trd">⇄ TRADING</span>':''}${p.jail?'<span class="jl">JAIL</span>':''}${p.afk?'<span class="afk">AFK</span>':''}</div>`).join('');
   {let dn=0;const mvs=[];S.players.forEach((p,pi)=>{const d=p.money-(prevMoney[pi]??p.money);if(d<0)dn=1;if(d)mvs.push([pi,d])});if(mvs.length)moneyMoves(mvs);if(dn&&performance.now()-SND.last>700)sfx('pay')}
   if(S.phase!=='order'&&S.turn!==sndTurn){sndTurn=S.turn;if(isMe(cur())&&!S.over)showYT()}
   if(!S.walking&&!phys&&!tw.length)settleAll();
-  S.players.forEach((p,pi)=>{const d=p.money-(prevMoney[pi]??p.money);if(d){const el=$('pls').children[pi],f=document.createElement('div');f.className='fl';f.style.color=d>0?'#3fd36a':'#ff5a4a';f.textContent=(d>0?'+':'−')+fmt(Math.abs(d));el.appendChild(f)}prevMoney[pi]=p.money});
+  S.players.forEach((p,pi)=>{const d=p.money-(prevMoney[pi]??p.money);prevMoney[pi]=p.money;if(d)moFly(pi,d)});
   const sd=$('side');const hi=hIdx();
   const sh=view!=='game'?'':S.phase==='buy'&&S.turn===hi?deedHTML(cur().pos):S.auc?deedHTML(S.auc.i):S.debt&&S.turn===hi?`<img class="mrs" src="img/mr_${S.debt.neg?'sad':'pay'}.webp" alt="">`:'';if(sd.dataset.h!==sh){sd.dataset.h=sh;sd.innerHTML=sh}
   const au=$('auc');if(S.auc&&view==='game'){au.classList.add('show');const h=aucHTML();if(au.dataset.h!==h){au.dataset.h=h;au.innerHTML=h}}
@@ -1442,11 +1496,12 @@ function render(){if(!S)return;updateCash();updateCage();netSync();
   if(!S.auc)au.dataset.h='';$('ahelp').classList.toggle('show',!!(S.auc&&!S.auc.sold&&!ahOff&&view==='game'));syncDeck();
   const ac=$('act');let at=S.act&&view==='game'?actText(S.act):'';ac.classList.toggle('show',!!at);{const eye=!!(at&&S.trading&&S.trading.give);ac.classList.toggle('eye',eye);if(eye)at='👁 Watch: '+at}if(ac.textContent!==at)ac.textContent=at;
   if(view==='manage'&&M)drawMng();
-  {const me=S.players[hIdx()];$('quitB').hidden=!(me&&!me.out&&!S.over&&S.phase!=='order')}
+  {const me=S.players[hIdx()];const off=$('quitB').hidden=!(me&&!me.out&&!S.over&&S.phase!=='order'),b=$('afkB'),h=off?'':me.afk?'I\'m back':me.acd?'AFK <small>after your next turn</small>':'AFK';b.hidden=off;b.disabled=!!(me&&me.acd&&!me.afk);b.classList.toggle('on',!!(me&&me.afk));if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}}
   $('dpad').classList.toggle('show',!!(S.drv&&S.drv.p===hIdx()&&!skipWalk&&matchMedia('(pointer:coarse)').matches));
   drawOrder();drawTimer()}
 function drawTimer(){const t=$('timer');if(!S||S.phase==='order'||S.over){t.style.display='none';return}t.style.display='';const p=cur(),s=Math.max(0,Math.ceil((S.turnEnds-Date.now())/1000));if(isMe(p)&&s<=10&&s>0&&s!==sndTick&&!S.auto){sndTick=s;sfx('tick')}
-  const txt=`<img src="${portO(p.tk,p.c).url}" alt=""><span>${isMe(p)?'Your turn':esc(p.name)+' is playing'}</span><span class="t${s<=15?' low':''}">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`;if(t.innerHTML!==txt)t.innerHTML=txt}
+  const txt=`<img src="${portO(p.tk,p.c).url}" alt=""><span>${isMe(p)?'Your turn':esc(p.name)+' is playing'}</span><span class="t${s<=15?' low':''}">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`;if(t.innerHTML!==txt)t.innerHTML=txt;
+  /* the same clock over the trade table */const q=$('ttm');if(q.dataset.h!==txt){q.dataset.h=txt;q.innerHTML=txt}}
 function drawOrder(){const box=$('order');if(!S||S.phase!=='order'){box.classList.remove('show');return}box.classList.add('show');
   const r=S.order.rolls,list=S.players.map((p,pi)=>({p,pi,v:r[p.j]})).sort((a,b)=>a.v==null&&b.v==null?a.p.j-b.p.j:a.v==null?1:b.v==null?-1:b.v-a.v||a.p.j-b.p.j);
   $('olist').innerHTML=list.map(o=>`<li class="${o.pi===S.turn&&!S.order.done?'now':''}"><img src="${portO(o.p.tk,o.p.c).url}" alt=""><span>${esc(o.p.name)}</span><span class="v">${o.v==null?'…':o.v}</span></li>`).join('')}
@@ -1466,8 +1521,8 @@ let view='game';
 function closeAll(){if(S&&view==='manage')act('mclose');if(S&&view==='trade'&&TR&&!TR.incoming&&!TR.done)act(TR.counter?{a:'tans',r:'dec'}:'tclose');uiReset()}
 function uiReset(){['inv','trade','zoom'].forEach(id=>$(id).classList.remove('show'));$('ovw').classList.remove('show');$('mng').classList.remove('show');if(view==='manage'&&NET.mode==='client'){hlG.visible=false;if(camMode==='tile')camMode='follow'}if(camMode==='overview')camMode='follow';M=null;view='game';TR=null;inv=null;lastMenu=null;clearTable();$('tmsg').style.display='none';if(S)render()}
 $('menu').onclick=e=>{const b=e.target.closest('.mb');if(!b||b.disabled)return;const a=b.dataset.a;
-  if(a==='inv')return openInv(Math.max(0,hIdx()),'view');if(a==='manage')return openManage();if(a==='skip'){act('skip');skipWalk=true;lastMenu=null;return}if(a==='ovw')return openOvw();if(a==='trade')return openTrade();act(a)};
-addEventListener('keydown',e=>{const typing=/^(input|select|textarea)$/i.test(document.activeElement.tagName),on=id=>$(id).classList.contains('show'),k=e.key.toLowerCase(),hit=q=>{const b=document.querySelector(q);if(b){e.preventDefault();b.click()}};if(on('setup')||on('win')||on('quitM'))return;
+  if(a==='inv')return openInv(Math.max(0,hIdx()),'view');if(a==='manage')return openManage();if(a==='skip'){act('skip');skipWalk=true;lastMenu=null;return}if(a==='ovw')return openOvw();if(a==='bk')return askBk();if(a==='trade')return openTrade();if(a==='wtr'){WHID=-1;return render()}act(a)};
+addEventListener('keydown',e=>{const typing=/^(input|select|textarea)$/i.test(document.activeElement.tagName),on=id=>$(id).classList.contains('show'),k=e.key.toLowerCase(),hit=q=>{const b=document.querySelector(q);if(b){e.preventDefault();b.click()}};if(on('setup')||on('win')||on('quitM')||on('bkM'))return;
   if(k==='enter'&&!e.repeat){if(on('zoom'))hit('#zc .mb.pri:not([disabled])');else if(on('cardfx')){if(!typing)hit('#cardfx .ent')}else if(on('inv')){if(document.activeElement.closest('#invBody')){e.preventDefault();invSelect(document.activeElement)}}else if(view==='trade'||view==='watch')hit('#tmenu .mb.pri:not([disabled])');else if(view==='game')hit('#menu .mb.pri:not([disabled])');return}
   if(k==='escape'){if(on('zoom'))closeZoom();else if(inv&&inv.mode!=='view')invToTrade();else if(TR&&TR.ovw)tradeOvw(false);else if(view==='watch'){if(S.trading)WHID=S.trading.k;closeWatch()}else if(view==='ovw'||view==='inv'||view==='manage')closeAll();return}
   if(typing||on('zoom'))return;
@@ -1502,7 +1557,7 @@ function invSelect(e){const d=e.closest('.deed');if(d)return zoomDeed(+d.dataset
   if(e.closest('#gojEl')){const s=TR[inv.side];if(s.goj<S.players[inv.pi].goj){s.goj++;sfx('card');changed();drawInv()}}}
 $('invBody').onclick=e=>invSelect(e.target);
 $('invSel').onclick=()=>{const l=invItems(),a=l.includes(document.activeElement)?document.activeElement:inv&&inv.mode==='pick'?$('billsEl'):l[0];if(a){a.focus();invSelect(a)}};
-const turnFree=pi=>!!S&&pi>=0&&!S.auto&&!S.over&&S.turn===pi&&S.wait===pi&&!S.auc&&['pre','post','buy','debt'].includes(S.phase)&&(NET.mode==='client'||!!choiceRes&&!busy);
+const turnFree=pi=>!!S&&pi>=0&&!S.auto&&!(S.players[pi]&&S.players[pi].afk)&&!S.over&&S.turn===pi&&S.wait===pi&&!S.auc&&['pre','post','buy','debt'].includes(S.phase)&&(NET.mode==='client'||!!choiceRes&&!busy);
 function myTurnFree(){return turnFree(hIdx())}
 const backPill=`<button class="dk" id="zBack" data-z="back">${IC.backk} Back</button>`;
 const zb=(z,l,ic,pri,dis)=>`<button class="mb${pri?' pri':''}" data-z="${z}" ${dis?'disabled':''}>${IC[pri?'enter':ic]}<span>${l}</span></button>`;
@@ -1538,7 +1593,8 @@ function addCash(s,v){const n=noteList(s).concat(NOTE[v]?[v]:billsFor(v));s.cash
 function setTrading(){act({a:'topen',b:TR.b})}
 function draft(){if(TR&&TR.mode!=='wait')act({a:'draft',b:TR.b,give:copySide(TR.give),get:copySide(TR.get)})}
 function changed(){drawTrade();draft()}
-function openTrade(){if(!myTurnFree())return;const hi=hIdx(),others=S.players.map((p,x)=>x).filter(x=>x!==hi&&!S.players[x].out);if(!others.length)return;
+const refused=x=>(S.no||[]).includes(x),canDeal=x=>!!S.players[x]&&!S.players[x].out&&!S.players[x].afk&&!refused(x);
+function openTrade(){if(!myTurnFree())return;const hi=hIdx(),others=S.players.map((p,x)=>x).filter(x=>x!==hi&&canDeal(x));if(!others.length){showToast('Nobody can trade now. Try again next turn.');return}
   TR={a:hi,b:others[0],give:emptySide(),get:emptySide(),mode:'edit'};view='trade';setTrading();act('tsay');$('trade').classList.add('show');lastMenu=null;render();drawTrade()}
 /* what lies on the table right now, from this screen's point of view */
 function onTable(){const t=S&&S.trading;if(TR&&TR.mode!=='wait')return TR;if(t&&t.give&&(view==='watch'||t.by!==hIdx()))return t;return TR||(t&&t.give?t:null)}
@@ -1554,7 +1610,7 @@ function drawTrade(){const t=onTable();if(!t)return;const hi=hIdx(),ed=!!TR&&TR.
     $('tp'+id).innerHTML=h0+`<div class="tt${n>lim[2]?' xs':n>lim[1]?' s':n>lim[0]?' m':''}">${it.map(([k,h])=>old.has(k)?h:h.replace('class="it','class="in it')).join('')||`<div class="oe">${ed?`<i class="key" style="font-style:normal">${K}</i>Open inventory to<br>add assets`:'Nothing here yet'}</div>`}</div>`}
   const A=S.players[t.a],B=S.players[t.b],w=view==='watch',st=ed?(TR.counter?`Your counter offer to ${esc(B.name)}`:`Your offer to ${esc(B.name)}`):TR&&TR.mode==='review'?(TR.incoming?`${esc(A.name)} made you an offer`:`${esc(B.name)} wants more`):t===TR||t.st==='offer'?`${esc(A.name)} made an offer. Waiting for ${esc(B.name)}…`:`${esc(A.name)} is preparing an offer for ${t.b===hi?'you':esc(B.name)}…`;
   if($('tst').dataset.s!==st){$('tst').dataset.s=st;$('tst').innerHTML=st}
-  const empty=ed&&!sideVal(TR.give)&&!sideVal(TR.get)&&!TR.give.goj&&!TR.get.goj,M=w?[mb('hide','Hide','back')]:ed?[mb('mine','My Inventory','inv',empty),S.players.filter(p=>!p.out).length>2&&!TR.counter?mb('chg','Change','swap'):'',mb('deal','Deal?','trade',!empty,'',empty),mb('tovw','Board overview','board'),mb('reset','Reset','re',0,'',empty),mb('exit','Exit Trade','back')]
+  const empty=ed&&!sideVal(TR.give)&&!sideVal(TR.get)&&!TR.give.goj&&!TR.get.goj,M=w?[mb('hide','Hide','back')]:ed?[mb('mine','My Inventory','inv',empty),S.players.some((p,x)=>x!==TR.a&&x!==TR.b&&canDeal(x))&&!TR.counter?mb('chg','Change','swap'):'',mb('deal','Deal?','trade',!empty,'',empty),mb('tovw','Board overview','board'),mb('reset','Reset','re',0,'',empty),mb('exit','Exit Trade','back')]
     :TR&&TR.mode==='review'?[mb('acc','Accept','ok',1),mb('dec','Decline','x'),mb('ctr','Counter Offer','ctr'),mb('look','Inventory','inv')]:[];
   const m=M.join('');{const inc=!!(TR&&TR.incoming);$('tmenu').classList.toggle('r',inc);$('trade').classList.toggle('rv',inc)}if($('tmenu').dataset.m!==m){$('tmenu').dataset.m=m;$('tmenu').innerHTML=m}}
 for(const[id,side]of[['tpA','give'],['tpB','get']])$(id).onclick=e=>{if(!TR||TR.mode!=='edit'||view!=='trade')return;const r=e.target.closest('[data-rm]');if(r)return rmItem(TR[side],r.dataset.rm);if(e.target.closest('.tp,.tt'))openInv(side==='give'?TR.a:TR.b,'pick',side)};
@@ -1562,6 +1618,9 @@ function rmItem(s,k){if(k==='c'){s.cash=0;s.notes=[]}else if(k==='j')s.goj--;els
 /* a look at the board without leaving the trade */
 function tradeOvw(on){if(!TR)return;TR.ovw=on;$('trade').classList.toggle('show',!on);$('ovw').classList.toggle('show',on);camMode=on?'overview':'follow';if(on)drawOvw();else drawTrade()}
 let tmT;function tmsg(t,ms=1400){const m=$('tmsg');m.textContent=t;m.style.display='block';clearTimeout(tmT);tmT=setTimeout(()=>m.style.display='none',ms);return wait(ms)}
+/* time ran out, the other one left, or the offer is gone: the table must never stay open with nothing to press */
+function tableOk(t){const hi=hIdx(),o=S.offer;if(t.incoming)return!!(o&&o.b===hi);if(t.counter)return!!(o&&(o.b===hi||o.a===hi));return turnFree(hi)}
+function checkTable(){const t=TR;if(!t||t.done||t.chk||tableOk(t))return;t.chk=1;setTimeout(()=>{t.chk=0;if(TR===t&&S&&!t.done&&!tableOk(t)){uiReset();showToast('The trade is closed')}},1200)}
 /* everyone who is not building the offer watches the same table */
 function syncWatch(){const t=S.trading,on=!!(t&&t.give&&!S.over&&!TR&&t.by!==hIdx());
   if(on){wRes=0;if(view==='game'&&WHID!==t.k){view='watch';$('trade').classList.add('show');lastMenu=null;if(camMode==='tile')camMode='follow'}}
@@ -1577,7 +1636,7 @@ function botEval(TR){const bi=TR.b,b=S.players[bi],hi=TR.a;let net=TR.give.cash-
 $('tmenu').onclick=async e=>{const bt=e.target.closest('.mb');if(!bt||bt.disabled)return;const a=bt.dataset.a;
   if(a==='hide'){if(S&&S.trading)WHID=S.trading.k;return closeWatch()}if(!TR)return;
   if(a==='mine')return openInv(TR.a,'pick','give');if(a==='look')return openInv(hIdx(),'peek');if(a==='tovw')return tradeOvw(true);
-  if(a==='chg'){const o=S.players.map((p,x)=>x).filter(x=>x!==TR.a&&!S.players[x].out);TR.b=o[(o.indexOf(TR.b)+1)%o.length];TR.get=emptySide();setTrading();return changed()}
+  if(a==='chg'){const o=S.players.map((p,x)=>x).filter(x=>x!==TR.a&&(x===TR.b||canDeal(x)));TR.b=o[(o.indexOf(TR.b)+1)%o.length];TR.get=emptySide();setTrading();return changed()}
   if(a==='reset'){TR.give=emptySide();TR.get=emptySide();return changed()}
   if(a==='exit')return closeAll();
   if(TR.incoming){const t=TR;
@@ -1591,12 +1650,12 @@ $('tmenu').onclick=async e=>{const bt=e.target.closest('.mb');if(!bt||bt.disable
   if(a==='deal'){TR.mode='wait';drawTrade();const b=S.players[TR.b];tmsg(b.bot?`${b.name} is thinking…`:`Offer sent to ${b.name}`,b.bot?1100:1600);offer()}};
 function openIncoming(){const o=S.offer;['inv','zoom','ovw','mng'].forEach(id=>$(id).classList.remove('show'));if(camMode==='overview')camMode='follow';inv=null;M=null;
   sfx('offer');TR={a:o.a,b:o.b,give:copySide(o.give),get:copySide(o.get),mode:'review',incoming:true,k:o.k};view='trade';$('trade').classList.add('show');lastMenu=null;drawTrade()}
-function onTres(f){const word=f.r==='acc'?`${f.n} accepted!`:f.r==='ctr'?`${f.n} wants ${fmt(f.need)} more`:`${f.n} declined`;
-  if(view==='watch'){tmsg(word,1300);if(f.r==='acc'){wRes=performance.now()+1300;setTimeout(()=>{if(S&&view==='watch')syncWatch()},1350)}return}
+function onTres(f){const word=f.r==='acc'?`${f.n} accepted!`:f.r==='ctr'?`${f.n} wants ${fmt(f.need)} more`:f.r==='afk'?`${f.n} is AFK`:`${f.n} declined`;
+  if(view==='watch'){tmsg(word,1300);if(f.r!=='ctr'){wRes=performance.now()+1300;setTimeout(()=>{if(S&&view==='watch')syncWatch()},1350)}return}
   if(f.to!==hIdx()||!TR||TR.incoming)return;const t=TR;
   if(f.r==='acc'){t.done=1;tmsg(word,1200).then(()=>{if(TR===t)uiReset()})}
   else if(f.r==='ctr'){addCash(t.give,f.need);t.mode='review';changed();tmsg(word,1800)}
-  else{tmsg(word,1200);t.mode='edit';changed()}}
+  else{t.done=1;tmsg(word,1500).then(()=>{if(TR===t)uiReset()})}}
 function execTrade(TR){const a=S.players[TR.a],b=S.players[TR.b];
   if(a.money<TR.give.cash||b.money<TR.get.cash||a.goj<TR.give.goj||b.goj<TR.get.goj)return false;if(TR.give.props.some(i=>S.own[i]!==TR.a)||TR.get.props.some(i=>S.own[i]!==TR.b))return false;
   pay(a,TR.give.cash,b);pay(b,TR.get.cash,a);TR.give.props.forEach(i=>S.own[i]=TR.b);TR.get.props.forEach(i=>S.own[i]=TR.a);
@@ -1715,13 +1774,14 @@ let sndTurn=-1,sndTick=-1;
 /* ================= ONLINE ================= */
 const PICKS=['roll','draw','end','pay','card','buy','auction','b5','b10','b20','b50','b100','wd','paydebt','bk'];
 function act(m){if(typeof m==='string')m={a:m};if(NET.mode==='client')return sendIntent(m);doAct(hIdx(),m)}
-let tradeN=0;
+let tradeN=Math.floor(Math.random()*9e5);
 function doAct(pi,m){if(!S||S.over||pi<0||!m||typeof m.a!=='string')return;const P=S.players[pi];if(!P||P.out&&m.a!=='tans')return;const a=m.a;
   if(PICKS.includes(a)){if(S.wait===pi&&choiceRes)pick(a);return}
   if(a==='tsay'){if(S.trading)say('trade');return}
   if(a==='cardok'){if(S.turn===pi&&cardClose){cardClose();netFx({k:'cardx'})}return}
   if(a==='skip'){if(S.walking&&S.turn===pi){skipWalk=true;netFx({k:'skip'})}return}
   if(a==='quit'){quitGame(pi);return}
+  if(a==='afk'){setAfk(pi,!!m.on);return}
   if(a==='drv'){if(!DRV||DRV.pi!==pi||NET.mode!=='host')return;const x=+m.x,z=+m.z,y=+m.y;if(![x,z,y].every(Number.isFinite)||!trackOk(x,z,DRV.s,DRV.n))return;const t=tokens[pi],c=t.userData.tg||[t.position.x,t.position.z];if(Math.hypot(x-c[0],z-c[1])>2.5)return;t.userData.tg=[x,z,Math.max(-7,Math.min(7,y))];return}
   if(a==='mfocus'){const i=m.i|0;if(!turnFree(pi)||S.own[i]!==pi)return;focusTile(i);S.act=[pi,'managing properties'];render();return}
   if(a==='mclose'){if(S.turn!==pi||S.focus<0&&!S.act)return;unfocus();S.act=null;render();return}
@@ -1731,23 +1791,25 @@ function doAct(pi,m){if(!S||S.over||pi<0||!m||typeof m.a!=='string')return;const
     else if(m.m==='mort'&&canMort(i,pi)){mortgage(i);toast(`${P.name} mortgaged ${T[i].n}`)}
     else if(m.m==='unm'&&canUnmort(i,pi)){unmortgage(i);toast(`${P.name} unmortgaged ${T[i].n}`)}
     focusTile(i);S.act=[pi,'managing properties'];bounce(i);render();return}
-  if(a==='topen'){const b=m.b|0,B=S.players[b];if(!turnFree(pi)||b===pi||!B||B.out)return;S.offer=null;S.trading={a:pi,b,by:pi,k:S.trading&&S.trading.a===pi?S.trading.k:++tradeN,st:'edit',give:cleanSide(null,pi),get:cleanSide(null,b)};S.act=[pi,'trading with '+B.name];render();return}
+  if(a==='topen'){const b=m.b|0,B=S.players[b];if(!turnFree(pi)||b===pi||!B||!canDeal(b))return;S.offer=null;S.trading={a:pi,b,by:pi,k:S.trading&&S.trading.a===pi?S.trading.k:++tradeN,st:'edit',give:cleanSide(null,pi),get:cleanSide(null,b)};S.act=[pi,'trading with '+B.name];render();return}
   if(a==='draft'){const b=m.b|0,B=S.players[b],o=S.offer;if(!S.trading||!B||B.out||b===pi||![S.trading.a,S.trading.b].includes(pi)||![S.trading.a,S.trading.b].includes(b)||!(o?o.b===pi&&o.a===b:turnFree(pi)))return;
     S.trading={a:pi,b,by:pi,k:S.trading.k,st:'edit',give:cleanSide(m.give,pi),get:cleanSide(m.get,b)};render();return}
   if(a==='tclose'){if(!S.trading||S.trading.a!==pi&&S.trading.b!==pi)return;S.trading=null;S.act=null;S.offer=null;render();return}
   if(a==='offer')return hostOffer(pi,m);
   if(a==='tans'){const o=S.offer;if(!o||o.b!==pi)return;S.offer=null;
-    if(m.r==='acc'&&execTrade(o)){S.trading=null;S.act=null;fxDo({k:'tres',to:o.a,r:'acc',n:P.name})}else{if(S.trading)S.trading.st='edit';fxDo({k:'tres',to:o.a,r:'dec',n:P.name})}render()}}
+    if(m.r==='acc'&&execTrade(o)){S.trading=null;S.act=null;fxDo({k:'tres',to:o.a,r:'acc',n:P.name})}else endOffer(o.a,pi,'dec');render()}}
+/* a refused offer closes the table; the same player cannot be asked again until the next turn */
+function endOffer(a,b,why){if(why==='dec'&&a===S.turn)S.no=(S.no||[]).concat(b);S.trading=null;S.offer=null;S.act=null;fxDo({k:'tres',to:a,r:why,n:S.players[b].name})}
 function cleanSide(s,pi){s=s&&typeof s==='object'?s:{};const P=S.players[pi];
   const props=[...new Set((Array.isArray(s.props)?s.props:[]).slice(0,28).map(x=>x|0))].filter(i=>i>=0&&i<NT&&S.own[i]===pi&&groupClear(i));
   const cash=Math.max(0,Math.min(P.money,s.cash|0));return{props,cash,goj:Math.max(0,Math.min(P.goj,s.goj|0)),notes:noteList({cash,notes:Array.isArray(s.notes)?s.notes.slice(0,24).filter(v=>NOTE[v]):[]})}}
-function hostOffer(pi,m){const b=m.b|0,B=S.players[b];if(!B||B.out||b===pi)return;
+function hostOffer(pi,m){const b=m.b|0,B=S.players[b];if(!B||B.out||b===pi)return;if(S.turn===pi&&!canDeal(b)){fxDo({k:'tres',to:pi,r:B.afk?'afk':'dec',n:B.name});return}
   if(!turnFree(pi)&&!(S.offer&&S.offer.b===pi&&S.offer.a===b))return;
   const t={a:pi,b,give:cleanSide(m.give,pi),get:cleanSide(m.get,b),k:(S.offer?S.offer.k:0)+1},emp=x=>!x.props.length&&!x.cash&&!x.goj;if(emp(t.give)&&emp(t.get))return;
   S.trading={a:t.a,b:t.b,by:pi,k:S.trading?S.trading.k:++tradeN,st:'offer',give:t.give,get:t.get};S.act=[pi,'trading with '+B.name];
   if(B.bot){S.offer=null;render();const ep=EP;setTimeout(()=>{if(ep!==EP||!S||!S.trading)return;const net=botEval(t);
       if(net>=10&&execTrade(t)){S.trading=null;S.act=null;fxDo({k:'tres',to:pi,r:'acc',n:B.name});render();return}
-      const need=Math.ceil((10-net)/10)*10;S.trading={...S.trading,st:'edit'};render();fxDo(net>-400&&S.players[pi].money-t.give.cash>=need?{k:'tres',to:pi,r:'ctr',need,n:B.name}:{k:'tres',to:pi,r:'dec',n:B.name})},1100);return}
+      const need=Math.ceil((10-net)/10)*10;if(net>-400&&S.players[pi].money-t.give.cash>=need){S.trading={...S.trading,st:'edit'};render();fxDo({k:'tres',to:pi,r:'ctr',need,n:B.name})}else{endOffer(pi,b,'dec');render()}},1100);return}
   S.offer=t;render()}
 function fxDo(f){handleFx(f);netFx(f)}
 function netFx(f){if(NET.mode!=='host'||!NET.room)return;netFlush();const s=JSON.stringify(f);
@@ -1769,7 +1831,7 @@ function handleFx(f){if(!f||typeof f!=='object')return;
   if(f.k==='part'){if(NET.mode==='client')takePart(f);return}
   if(f.k==='toast'){if(NET.mode==='client')showToast(String(f.m!=null&&f.p===hIdx()?f.m:f.s).slice(0,160));return}
   if(f.k==='build'){if(S)animBuild(f.i|0);return}
-  if(f.k==='pile'){layBid(num(f.v,0,20000),num(f.w,-1,5,-1),num(f.o,-1,5,-1));return}
+  if(f.k==='pile'){layBid(num(f.v,0,20000),num(f.w,-1,5,-1));return}
   if(f.k==='pclear'){clearPile(S&&f.w>=0?S.players[f.w]:null);return}
   if(f.k==='double'){showDouble();return}
   if(f.k==='sfx'){if(typeof f.n==='string'&&SMAP[f.n])sfx(f.n);return}
@@ -1787,18 +1849,18 @@ function handleFx(f){if(!f||typeof f!=='object')return;
     tokQ[pi]=(tokQ[pi]||Promise.resolve()).then(()=>glide(pi,fr,n,bk,null,num(f.s,0,5))).then(()=>{skipWalk=false;settleAll()}).catch(()=>{});return}
   if(f.k==='mv'){const pi=num(f.p,0,5),t=tokens[pi];if(!S||!t||S.drv&&S.drv.p===pi&&pi===hIdx())return;t.userData.tg=[num(f.x*1000,-8000,8000)/1000,num(f.z*1000,-8000,8000)/1000,num(f.y*100,-700,700)/100];return}}
 /* state snapshots */
-function packS(){return{P:S.players.map(p=>[p.name,p.bot?1:0,p.c,p.j,p.tk,p.money,p.pos,p.jail?1:0,p.jt|0,p.out?1:0,p.goj|0,p.id,spotOf(p)]),
+function packS(){return{P:S.players.map(p=>[p.name,p.bot?1:0,p.c,p.j,p.tk,p.money,p.pos,p.jail?1:0,p.jt|0,p.out?1:0,p.goj|0,p.id,spotOf(p),p.afk?1:p.acd?2:0]),
   o:S.own.map(v=>v<0?'-':v).join(''),h:S.h.join(''),m:S.mort.map(v=>v?1:0).join(''),t:S.turn,ph:S.phase,w:S.wait??-1,r:S.rolled?1:0,ag:S.again?1:0,od:S.order.done?1:0,orr:S.order.rolls,
-  au:S.auc?{i:S.auc.i,val:S.auc.val,holder:S.auc.holder,out:S.auc.out,ask:S.auc.ask,sd:S.auc.sold?1:0}:null,db:S.debt||null,tr:S.trading||null,ac:S.act||null,f:S.focus??-1,dk:S.dk||0,te:S.turnEnds?Math.max(0,S.turnEnds-Date.now()):0,
+  au:S.auc?{i:S.auc.i,val:S.auc.val,holder:S.auc.holder,out:S.auc.out,ask:S.auc.ask,sd:S.auc.sold?1:0}:null,db:S.debt||null,tr:S.trading||null,ac:S.act||null,no:S.no||[],f:S.focus??-1,dk:S.dk||0,te:S.turnEnds?Math.max(0,S.turnEnds-Date.now()):0,
   x:S.auto?1:0,wk:S.walking?1:0,dv:S.drv?[S.drv.p,S.drv.s,S.drv.n]:null,ov:S.over?1:0,wn:S.win??-1,of:S.offer||null,ls:S.last,bt:S.bt||{}}}
 const num=(v,a,b,d=0)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):d},COL=/^#[0-9a-f]{6}$/i;
 function unpackS(d){const sideC=s=>({props:(s&&Array.isArray(s.props)?s.props:[]).map(x=>num(x,0,NT-1)),cash:num(s&&s.cash,0,1e7),goj:num(s&&s.goj,0,9),notes:(s&&Array.isArray(s.notes)?s.notes:[]).slice(0,24).map(Number).filter(v=>NOTE[v])});
-  return{players:(d.P||[]).slice(0,6).map(a=>({name:cleanName(a[0])||'Player',bot:a[1]?1:0,c:COL.test(a[2])?a[2]:'#444',j:num(a[3],0,5),tk:num(a[4],0,NTK-1),money:num(a[5],-1e6,1e7),pos:num(a[6],0,NT-1),jail:a[7]?1:0,jt:num(a[8],0,3),out:a[9]?1:0,goj:num(a[10],0,9),id:String(a[11]),sl:num(a[12],0,5),debts:[]})),
+  return{players:(d.P||[]).slice(0,6).map(a=>({name:cleanName(a[0])||'Player',bot:a[1]?1:0,c:COL.test(a[2])?a[2]:'#444',j:num(a[3],0,5),tk:num(a[4],0,NTK-1),money:num(a[5],-1e6,1e7),pos:num(a[6],0,NT-1),jail:a[7]?1:0,jt:num(a[8],0,3),out:a[9]?1:0,goj:num(a[10],0,9),id:String(a[11]),sl:num(a[12],0,5),afk:a[13]===1?1:0,acd:a[13]===2?1:0,debts:[]})),
    own:[...String(d.o)].slice(0,NT).map(c=>c==='-'?-1:num(c,0,5)),h:[...String(d.h)].slice(0,NT).map(c=>num(c,0,5)),mort:[...String(d.m)].slice(0,NT).map(c=>c==='1'),
    turn:num(d.t,0,5),phase:String(d.ph),wait:num(d.w,-1,5,-1),rolled:!!d.r,again:!!d.ag,dbl:0,order:{done:!!d.od,rolls:Object.fromEntries(Object.entries(d.orr&&typeof d.orr==='object'?d.orr:{}).map(([k,v])=>[num(k,0,5),num(v,2,12)]))},
    auc:d.au?{i:num(d.au.i,0,NT-1),val:num(d.au.val,0,1e7),holder:num(d.au.holder,-1,5,-1),out:(Array.isArray(d.au.out)?d.au.out:[]).map(x=>num(x,0,5)),ask:num(d.au.ask,-1,5,-1),sold:d.au.sd?1:0}:null,
    debt:d.db?{amt:num(d.db.amt,0,1e7),to:num(d.db.to,-1,5,-1),why:String(d.db.why||'').slice(0,60),neg:d.db.neg?1:0}:null,trading:d.tr?{a:num(d.tr.a,0,5),b:num(d.tr.b,0,5),by:num(d.tr.by,0,5),k:num(d.tr.k,0,1e6),st:d.tr.st==='offer'?'offer':'edit',give:sideC(d.tr.give),get:sideC(d.tr.get)}:null,
-   act:Array.isArray(d.ac)?[num(d.ac[0],0,5),String(d.ac[1]).slice(0,60)]:null,focus:num(d.f,-1,NT-1,-1),dk:d.dk==='luck'||d.dk==='chest'?d.dk:null,turnEnds:d.te?Date.now()+num(d.te,0,3e5):0,auto:!!d.x,walking:!!d.wk,drv:Array.isArray(d.dv)?{p:num(d.dv[0],0,5),s:num(d.dv[1],0,NT-1),n:num(d.dv[2],1,12)}:null,over:!!d.ov,win:num(d.wn,-1,5,-1),
+   no:(Array.isArray(d.no)?d.no:[]).slice(0,6).map(x=>num(x,0,5)),act:Array.isArray(d.ac)?[num(d.ac[0],0,5),String(d.ac[1]).slice(0,60)]:null,focus:num(d.f,-1,NT-1,-1),dk:d.dk==='luck'||d.dk==='chest'?d.dk:null,turnEnds:d.te?Date.now()+num(d.te,0,3e5):0,auto:!!d.x,walking:!!d.wk,drv:Array.isArray(d.dv)?{p:num(d.dv[0],0,5),s:num(d.dv[1],0,NT-1),n:num(d.dv[2],1,12)}:null,over:!!d.ov,win:num(d.wn,-1,5,-1),
    offer:d.of?{a:num(d.of.a,0,5),b:num(d.of.b,0,5),k:num(d.of.k,0,1e6),give:sideC(d.of.give),get:sideC(d.of.get)}:null,last:num(d.ls,2,12,7),
    bt:Object.fromEntries(Object.entries(d.bt&&typeof d.bt==='object'?d.bt:{}).map(([k,v])=>[num(k,0,NT-1),num(v,0,5)])),decks:{luck:{q:[]},chest:{q:[]}}}}
 let tokAt=[],tokQ=[],winShown=false;
@@ -1815,8 +1877,10 @@ function applyState(d){let n;try{n=unpackS(d)}catch(e){console.warn(e);return}if
   const old=S,ids=x=>x.players.map(p=>p.id+':'+p.tk).join(),first=!old||!tokens.length||ids(old)!==ids(n);
   const bchg=!old||old.own.join()!==n.own.join()||old.h.join()!==n.h.join()||old.mort.join()!==n.mort.join();
   S=n;$('setup').classList.remove('show');
-  if(first){prevMoney=S.players.map(p=>p.money);makeTokens();tokAt=S.players.map(p=>[p.pos,p.jail]);tokQ=[]}
+  if(first){if(S.auc&&S.auc.holder>=0&&!S.auc.sold&&!pile.children.length)layBid(S.auc.val,S.auc.holder);prevMoney=S.players.map(p=>p.money);makeTokens();tokAt=S.players.map(p=>[p.pos,p.jail]);tokQ=[]}
   if(bchg)refreshAll();
+  /* my page was refreshed with a table open: whatever was on it is gone here, so close it for everyone */
+  if(!old){const hi=hIdx();if(S.trading&&S.trading.by===hi&&!(S.offer&&S.offer.b===hi))act('tclose');else if(S.act&&S.act[0]===hi&&S.turn===hi&&!S.trading)act('mclose')}
   S.players.forEach((p,pi)=>{const t=tokens[pi];if(!t)return;if(p.out&&t.visible){t.visible=false;PW.remove(tokB[pi])}if(!first)queueMove(pi,p.pos,p.jail)});
   if(!S.walking&&!WKS.length)skipWalk=false;
   if(S.focus>=0)showHl(S.focus);else hlG.visible=false;
@@ -1827,20 +1891,32 @@ function applyState(d){let n;try{n=unpackS(d)}catch(e){console.warn(e);return}if
 function applyCam(){if(NET.mode!=='client'||!S||camMode==='overview'||camMode==='dice')return;camMode=S.phase==='order'?'order':S.auc?'auction':S.focus>=0?'tile':'follow'}
 /* intents travel in presence: everyone may set it */
 function sendIntent(m){if(!NET.room)return;if(m.a==='draft'&&NET.q.length&&NET.q[NET.q.length-1].m.a==='draft')NET.q.pop();NET.q.push({n:++NET.seq,m});while(NET.q.length>6||NET.q.length>1&&JSON.stringify(NET.q).length>3000)NET.q.shift();pushPres()}
-function pushPres(){if(NET.room)NET.room.presence({tok:NET.tok,nm:NET.myName,j:NET.joined?1:0,q:NET.q,tk:myTk,rd:NET.ready?1:0}).catch(()=>{})}
+function pushPres(){if(NET.room)NET.room.presence({tok:NET.tok,nm:NET.myName,j:NET.joined?1:0,q:NET.q,tk:myTk,rd:NET.ready?1:0,bt:NET.born,sc:NET.sec}).catch(()=>{});saveMe()}
 function hostIntents(p){if(p.isMe||p.kind!=='viewer')return;const r=p.presence||{},tok=r.tok;if(typeof tok!=='string'||!Array.isArray(r.q))return;
   const pi=S.players.findIndex(x=>x.id===tok&&!x.bot);if(pi<0)return;
-  const b=NET.bind[tok];if(b!==p.peer){if(b&&NET.room.peers().some(x=>x.peer===b))return;NET.bind[tok]=p.peer;NET.seen[p.peer]=0}
-  for(const it of r.q){if(!it||typeof it.n!=='number'||it.n<=(NET.seen[p.peer]||0))continue;NET.seen[p.peer]=it.n;try{doAct(pi,it.m)}catch(e){console.warn(e)}}}
+  const b=NET.bind[tok],k=NET.secs[tok];
+  /* a refreshed page comes back on a new connection, sometimes before the old one is seen to be gone */
+  if(b!==p.peer){if(b&&NET.room.peers().some(x=>x.peer===b)&&!(r.sc&&k&&k[0]===r.sc&&r.bt>k[1]))return;NET.bind[tok]=p.peer;NET.secs[tok]=[r.sc||0,+r.bt||0]}
+  for(const it of r.q){if(!it||typeof it.n!=='number'||it.n<=(NET.seen[tok]||0))continue;NET.seen[tok]=it.n;ses('lolo_seen',NET.seen);try{doAct(pi,it.m)}catch(e){console.warn(e)}}}
 function onPeersCh(ch){if(NET.mode==='host'){if(ch.joined.length)netFlush();if(!S){emitLobby();return}for(const p of ch.peers)hostIntents(p)}}
 /* lobby */
 function cleanName(x){return String(x??'').replace(/[\u0000-\u001f\u007f<>"'`&\\]/g,'').trim().slice(0,12)}
-function getTok(){let t=null;try{t=sessionStorage.getItem('lolo_tok')}catch(e){}if(!t||!/^[a-z0-9]{8,24}$/.test(t)){const a=new Uint8Array(12);crypto.getRandomValues(a);t=[...a].map(x=>(x%36).toString(36)).join('');try{sessionStorage.setItem('lolo_tok',t)}catch(e){}}return t}
-function lobbyData(){const pres={};for(const p of NET.room.peers()){if(p.isMe||p.kind!=='viewer')continue;const r=p.presence||{};if(typeof r.tok!=='string'||!r.j||r.tok===NET.tok)continue;pres[r.tok]={n:cleanName(r.nm)||'Player',peer:p.peer,k:num(r.tk,0,NTK-1),r:r.rd?1:0}}NET.pres=pres;
+/* who I am in this room: kept through a refresh, and through closing the page and opening the link again */
+const ME=()=>'lolo_me_'+ROOM();
+function saveMe(){const m={t:NET.tok,c:NET.sec,r:ROOM(),n:NET.myName||cleanName($('nm').value),j:NET.joined?1:0,d:NET.ready?1:0,at:Date.now()};ses('lolo_me',m);if(NET.mode==='client'&&NET.joined)try{localStorage.setItem(ME(),JSON.stringify(m))}catch(e){}}
+async function loadMe(host){const ok=m=>m&&typeof m.t==='string'&&/^[a-z0-9]{8,24}$/.test(m.t)&&m.r===ROOM()?m:null,rnd=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>(x%36).toString(36)).join(''),L=navigator.locks;
+  /* one seat per open page: a second page in the same browser is another player */
+  const hold=(t,o)=>new Promise(res=>{if(!L)return res(!o);L.request('lolo-'+t,o||{},l=>{if(!l){res(false);return}res(true);return new Promise(()=>{})}).catch(()=>res(false))});
+  let m=ses('lolo_me');m=ok(host&&m?{...m,r:ROOM()}:m);if(m)hold(m.t);
+  else if(!host){try{m=ok(JSON.parse(localStorage.getItem(ME())))}catch(e){}if(m&&!(Date.now()-m.at<108e5))m=null;if(m){let got=false;for(let k=0;k<6&&!got;k++){if(k)await wait(300);got=await hold(m.t,{ifAvailable:true})}if(!got)m=null}}
+  if(!m){m={t:rnd(),c:rnd(),n:'',j:0,d:0};hold(m.t)}
+  NET.tok=m.t;NET.sec=String(m.c||rnd());if(m.n&&['','You'].includes($('nm').value.trim()))$('nm').value=cleanName(m.n);
+  if(!host){NET.myName=cleanName(m.n);NET.joined=!!m.j&&!!NET.myName;NET.ready=!!m.d&&NET.joined}}
+function lobbyData(){const pres={};for(const p of NET.room.peers()){if(p.isMe||p.kind!=='viewer')continue;const r=p.presence||{};if(typeof r.tok!=='string'||!r.j||r.tok===NET.tok||pres[r.tok]&&pres[r.tok].bt>(+r.bt||0))continue;pres[r.tok]={bt:+r.bt||0,sc:r.sc||0,n:cleanName(r.nm)||'Player',peer:p.peer,k:num(r.tk,0,NTK-1),r:r.rd?1:0}}NET.pres=pres;
   const pl=[{t:NET.tok,n:cleanName($('nm').value)||'Host',h:1,k:myTk,r:1}].concat(NET.acc.filter(t=>pres[t]).map(t=>({t,n:pres[t].n,k:pres[t].k,r:pres[t].r})));
   const rq=Object.keys(pres).filter(t=>!NET.acc.includes(t)&&!NET.kick.includes(t)).slice(0,20).map(t=>({t,n:pres[t].n,k:pres[t].k,r:0}));
   return{pl,rq,kk:NET.kick.slice(-30),st:S?1:0}}
-function emitLobby(){if(NET.mode!=='host'||!NET.room)return;NET.lob=lobbyData();NET.room.emit('lobby',NET.lob).catch(()=>{});drawLobby()}
+function emitLobby(){if(NET.mode!=='host'||!NET.room)return;NET.lob=lobbyData();ses('lolo_lob',{r:ROOM(),a:NET.acc,k:NET.kick,b:$('nbH').value});NET.room.emit('lobby',NET.lob).catch(()=>{});drawLobby()}
 function admit(t){if(NET.acc.includes(t)||lobbyData().pl.length>=6)return;NET.acc.push(t);NET.kick=NET.kick.filter(x=>x!==t);emitLobby()}
 function kick(t){NET.acc=NET.acc.filter(x=>x!==t);if(!NET.kick.includes(t))NET.kick.push(t);emitLobby()}
 function lobRow(box,n,tag,btns,img){const r=document.createElement('div');r.className='lr';if(img){const im=document.createElement('img');im.src=img;im.alt='';r.appendChild(im)}const s=document.createElement('span');s.textContent=n;r.appendChild(s);
@@ -1849,7 +1925,7 @@ function lobRow(box,n,tag,btns,img){const r=document.createElement('div');r.clas
 function drawLobby(){const L=NET.lob;
   if(NET.mode==='host'){const d=L||lobbyData(),box=$('lobList');box.textContent='';const full=d.pl.length>=6;
     if(d.rq.length>(NET.rqN||0))sfx('join');NET.rqN=d.rq.length;
-    d.pl.forEach((x,k)=>lobRow(box,x.n,x.h?'Host':x.r?'Ready ✓':'Not ready',x.h?[]:[['Kick','k',()=>kick(x.t)]],portO(x.k,PC[k]).url));
+    d.pl.forEach((x,k)=>lobRow(box,x.h&&!myNm()?'Write your name above':x.n,x.h?'Host':x.r?'Ready ✓':'Not ready',x.h?[]:[['Kick','k',()=>kick(x.t)]],portO(x.k,PC[k]).url));
     d.rq.forEach(x=>lobRow(box,x.n,'Wants to join',[['Let in','',()=>admit(x.t),full],['Kick','k',()=>kick(x.t)]]));
     $('lobN').textContent=`Players ${d.pl.length}/6`;
     const sel=$('nbH'),max=6-d.pl.length,want=sel.options.length?+sel.value:Math.min(2,max);
@@ -1862,15 +1938,18 @@ function drawLobby(){const L=NET.lob;
   else if(L.pl.some(x=>x.t===me))msg=NET.ready?'You are ready. Waiting for the host to start…':'You are in! Choose your token and press Ready.';
   else if(L.rq.some(x=>x.t===me))msg='Waiting for the host to let you in…';
   else msg=NET.joined?'Sending your request…':'Type your name and press Join.';
-  const inG=!!(L&&!L.st&&L.pl.some(x=>x.t===me));if(!inG&&NET.ready){NET.ready=false;pushPres()}$('rdRow').hidden=!inG;$('readyB').textContent=NET.ready?'Not ready':'I\'m ready';$('readyB').classList.toggle('alt',NET.ready);
+  const inG=!!(L&&!L.st&&L.pl.some(x=>x.t===me));if(NET.ready&&L&&(L.st||L.kk.includes(me))){NET.ready=false;pushPres()}$('rdRow').hidden=!inG;$('readyB').textContent=NET.ready?'Not ready':'I\'m ready';$('readyB').classList.toggle('alt',NET.ready);
   $('jStat').textContent=msg;$('joinB').textContent=NET.joined?'Update name':'Join game';
   const box=$('lobList2');box.textContent='';if(L)L.pl.forEach((x,k)=>lobRow(box,x.n,x.h?'Host':(x.t===me?'You · ':'')+(x.r?'Ready ✓':'Not ready'),[],portO(x.k,PC[k]).url));drawTk()}
 function onLobby(m){if(NET.mode!=='client'||!m||!m.data||!Array.isArray(m.data.pl))return;const d=m.data;NET.host=m.peer;
   const T2=x=>({t:String(x&&x.t),n:cleanName(x&&x.n)||'Player',h:!!(x&&x.h),k:num(x&&x.k,0,NTK-1),r:x&&x.r?1:0});
   NET.lob={pl:d.pl.slice(0,6).map(T2),rq:(Array.isArray(d.rq)?d.rq:[]).slice(0,30).map(T2),kk:(Array.isArray(d.kk)?d.kk:[]).map(String),st:d.st?1:0};
   if(!d.st&&S){resetTable();$('setup').classList.add('show');NET.ready=false;pushPres()}drawLobby()}
-function setupUI(){$('tkGrid').dataset.k='';$('sSolo').hidden=true;$('sHost').hidden=NET.mode!=='host';$('sJoin').hidden=NET.mode!=='client';if($('nm').value==='You')$('nm').value='';$('nm').placeholder='Your name';drawLobby()}
-$('nm').addEventListener('input',()=>{if(NET.mode==='host'&&!S)emitLobby()});
+function setupUI(){$('tkGrid').dataset.k='';$('sSolo').hidden=true;$('sHost').hidden=NET.mode!=='host';$('sJoin').hidden=NET.mode!=='client';if($('nm').value==='You')$('nm').value='';if(!$('nm').value)try{$('nm').value=cleanName(localStorage.getItem('lolo_nm'))}catch(e){}saveMe();if(!$('nm').value&&!S&&matchMedia('(pointer:fine)').matches)$('nm').focus();$('nm').placeholder='Your name';drawLobby()}
+const myNm=()=>{const n=cleanName($('nm').value);return n==='You'?'':n};
+/* nobody starts as "Host": the name is asked for first, and remembered on this computer for next time */
+function needName(){const n=myNm(),i=$('nm');if(n){try{localStorage.setItem('lolo_nm',n)}catch(e){}return true}i.classList.remove('need');void i.offsetWidth;i.classList.add('need');i.placeholder='Write your name first';i.focus();return false}
+$('nm').addEventListener('input',()=>{$('nm').classList.remove('need');if(NET.mode==='host'&&!S){emitLobby();saveMe()}});
 $('nbH').onchange=()=>drawLobby();
 let myTk=0;try{const v=parseInt(localStorage.getItem('lolo_tk'),10);if(v>=0&&v<NTK)myTk=v}catch(e){}
 NET.ready=false;
@@ -1882,37 +1961,48 @@ $('tkGrid').onclick=e=>{const b=e.target.closest('.tkb');if(!b||b.disabled)retur
 $('readyB').onclick=()=>{NET.ready=!NET.ready;pushPres();drawLobby()};
 function pickTks(list,bots){const used=new Set(),free=()=>{const f=[...Array(NTK).keys()].filter(k=>!used.has(k));const k=f[Math.floor(Math.random()*f.length)]??0;used.add(k);return k};
   const out=list.map(x=>{let k=x.tk;if(!(k>=0&&k<NTK)||used.has(k))k=free();else used.add(k);return{...x,tk:k}});return out.concat(bots.map(b=>({...b,tk:free()})))}
-$('joinB').onclick=()=>{const n=cleanName($('nm').value);if(!n){$('nm').focus();return}$('nm').value=n;NET.myName=n;NET.joined=true;pushPres();drawLobby()};
-$('goH').onclick=()=>{const d=lobbyData(),nb=Math.min(+$('nbH').value||0,6-d.pl.length);if(d.pl.length+nb<2)return;
-  d.pl.forEach(x=>{if(!x.h&&NET.pres[x.t]){NET.bind[x.t]=NET.pres[x.t].peer}});
+$('joinB').onclick=()=>{if(!needName())return;const n=myNm();$('nm').value=n;NET.myName=n;NET.joined=true;pushPres();drawLobby()};
+$('goH').onclick=()=>{if(!needName())return;const d=lobbyData(),nb=Math.min(+$('nbH').value||0,6-d.pl.length);if(d.pl.length+nb<2)return;
+  d.pl.forEach(x=>{if(!x.h&&NET.pres[x.t]){NET.bind[x.t]=NET.pres[x.t].peer;NET.secs[x.t]=[NET.pres[x.t].sc,NET.pres[x.t].bt]}});
   beginGame(pickTks(d.pl.map(x=>({name:x.n,bot:0,id:x.t,tk:x.k})),BOTN.slice(0,nb).map((n,k)=>({name:n,bot:1,id:'b'+k}))));emitLobby()};
 async function netInit(){const C=window.claude;if(!C||typeof C.use!=='function')return;let room=null,user=null;
   try{[room,user]=await Promise.all([C.use('room'),C.use('user')])}catch(e){return}if(!room)return;
   let owner=false;try{owner=!!(user&&await user.isOwner())}catch(e){}
-  NET.room=room;NET.tok=getTok();
+  if(S&&NET.mode!=='host')return;await loadMe(owner);NET.room=room;if(S&&NET.mode!=='host')return;
   room.on('lobby',onLobby);room.on('st',m=>{if(NET.mode==='client'&&m&&m.data){NET.host=m.peer;applyState(m.data)}});room.on('fx',m=>{if(NET.mode==='client'&&m)handleFx(m.data)});
-  room.onPeers(onPeersCh);
-  if(S)return;
+  room.onPeers(onPeersCh);if(window.LOLO)window.LOLO.lost=x=>{if(S&&NET.mode==='client')showToast(x?'The host is reconnecting…':'Connected again')};
   NET.mode=owner?'host':'client';setupUI();
-  if(owner){emitLobby();setInterval(()=>{if(NET.mode!=='host')return;if(!S)emitLobby();else netFlush()},2500)}else pushPres()}
+  if(owner){const l=ses('lolo_lob');if(!S&&l&&l.r===ROOM()&&Array.isArray(l.a)&&Array.isArray(l.k)){NET.acc=l.a;NET.kick=l.k;if(l.b)$('nbH').value=l.b}emitLobby();if(S)netFlush();setInterval(()=>{if(NET.mode!=='host')return;if(!S)emitLobby();else netFlush()},2500)}else pushPres()}
 
 /* ================= BOOT ================= */
-function newGame(){const nb=+$('nb').value,nm=$('nm').value.trim()||'You';
+function newGame(){if(!needName())return;const nb=+$('nb').value,nm=myNm();
   beginGame(pickTks([{name:nm,bot:0,id:'me',tk:myTk}],BOTN.slice(0,nb).map((n,k)=>({name:n,bot:1,id:'b'+k}))))}
 function beginGame(pls){
   S={players:pls.map((p,k)=>({...p,c:PC[k],j:k,tk:p.tk>=0&&p.tk<NTK?p.tk|0:k,money:1500,pos:0,jail:0,jt:0,out:0,goj:0,debts:[]})),wait:-1,focus:-1,
     own:Array(NT).fill(-1),h:Array(NT).fill(0),mort:Array(NT).fill(false),turn:0,dbl:0,again:false,rolled:false,phase:'order',order:{rolls:{},done:0},decks:loadDecks(),last:7,over:false};
   prevMoney=S.players.map(p=>p.money);$('setup').classList.remove('show');makeTokens();refreshAll();render();runOrder()}
 $('go').onclick=newGame;
+/* bankruptcy is never one click: it says first who gets everything */
+function askBk(){const d=S&&S.debt,me=S&&S.players[hIdx()];if(!d||!me||!myPick())return;const to=d.to>=0&&S.players[d.to]&&!S.players[d.to].out?S.players[d.to]:null,hi=hIdx(),n=S.own.filter(o=>o===hi).length,hs=S.h.some((v,i)=>v&&S.own[i]===hi),pr=n===1?'your 1 property':`all ${n} of your properties`,w=to?`<b>${esc(to.name)}</b>`:'';
+  $('bkT').innerHTML=`Are you sure you want to go bankrupt?<br><br>${hs?'Your houses and hotels are sold to the bank for half their price.<br>':''}${to?`${w} gets all your money${n?' and '+pr:''}${me.goj?', and your Get Out of Jail Free cards':''}.`:`Your money goes to the bank${n?`, and ${pr} ${n===1?'is':'are'} auctioned to the other players`:''}.`}<br>You are out of the game, but you can keep watching.${n?'<br><br>You can still mortgage or sell in Manage Properties to find the money.':''}`;
+  $('bkM').classList.add('show');$('bkNo').focus()}
+const endBk=()=>$('bkM').classList.remove('show');$('bkNo').onclick=endBk;$('bkYes').onclick=()=>{endBk();act('bk')};
+addEventListener('keydown',e=>{if(e.key==='Escape')endBk()});
+$('goT').onclick=()=>closeAll();
+$('afkB').onclick=()=>{const me=S&&S.players[hIdx()];if(!me||$('afkB').disabled)return;const on=!me.afk;if(on)closeAll();act({a:'afk',on:on?1:0})};
 $('quitB').onclick=()=>$('quitM').classList.add('show');$('quitNo').onclick=()=>$('quitM').classList.remove('show');$('quitYes').onclick=()=>{$('quitM').classList.remove('show');act({a:'quit'})};
-function resetTable(){$('win').classList.remove('show');uiReset();EP++;S=null;DRV=null;$('quitB').hidden=true;$('dpad').classList.remove('show');choiceRes=choiceRej=null;busy=false;tokens.forEach(t=>scene.remove(t));tokB.forEach(b=>PW.remove(b));tokens=[];tokB=[];tokAt=[];tokQ=[];WK.length=0;WKS.length=0;hideCard(true);syncDeck();seats.forEach(s=>scene.remove(s.g));seats=[];for(let i=0;i<NT;i++)refresh(i);
+function resetTable(){$('win').classList.remove('show');uiReset();EP++;S=null;DRV=null;$('quitB').hidden=$('afkB').hidden=$('goT').hidden=true;moS.length=0;$('mfx').textContent='';$('dpad').classList.remove('show');choiceRes=choiceRej=null;busy=false;tokens.forEach(t=>scene.remove(t));tokB.forEach(b=>PW.remove(b));tokens=[];tokB=[];tokAt=[];tokQ=[];WK.length=0;WKS.length=0;hideCard(true);syncDeck();seats.forEach(s=>scene.remove(s.g));seats=[];for(let i=0;i<NT;i++)refresh(i);
   hlG.visible=false;while(pile.children.length)pile.remove(pile.children[0]);$('menu').innerHTML=$('pls').innerHTML='';$('act').classList.remove('show');$('auc').classList.remove('show');$('ahelp').classList.remove('show');$('side').innerHTML=$('side').dataset.h='';lastMenu=null;$('timer').style.display='none';camMode='intro';cageOn=false;cage.visible=false;PW.remove(cageB)}
 $('again').onclick=()=>{if(NET.mode==='client'){$('win').classList.remove('show');return}resetTable();$('setup').classList.add('show');drawTk();if(NET.mode==='host')emitLobby()};
 (()=>0)?.(()=>NET.mode==='solo'&&S&&!S.over?{S}:{});
 function trimShadows(){const v=new THREE.Vector3();scene.updateMatrixWorld(true);scene.traverse(o=>{if(!o.isMesh||!o.castShadow)return;o.getWorldPosition(v);if(Math.hypot(v.x,v.z)>15.5||v.y<-1.5)o.castShadow=false});markSh()}
 function start(d){trimShadows();$('load').style.opacity=0;setTimeout(()=>$('load').remove(),600);
-  const s=d&&d.S;if(s&&s.own&&s.own.length===NT&&s.mort&&!s.over){S=s;prevMoney=S.players.map(p=>p.money);makeTokens();refreshAll();
-    if(S.phase==='order'||!S.order.done){S.order={rolls:{},done:0};runOrder()}else{S.auc=null;if(!['pre','post'].includes(S.phase))S.phase=S.rolled?'post':'pre';playTurn(true)}}
+  let v=d&&d.S?{m:'solo',S:d.S,left:TURN_MS}:window.LOLO&&!window.LOLO.host?null:ses('lolo_game');const s=v&&v.S;
+  if(s&&s.own&&s.own.length===NT&&s.mort&&!s.over){S=s;
+    if(v.m==='host'){const m=ses('lolo_me');if(m&&S.players.some(p=>p.id===m.t)){NET.mode='host';NET.tok=m.t;NET.acc=v.acc||[];NET.seen=ses('lolo_seen')||{};NET.secs=v.secs||{}}else S=null}}
+  if(S){S.wait=-1;S.walking=false;S.auto=false;S.drv=null;prevMoney=S.players.map(p=>p.money);makeTokens();S.players.forEach((p,k)=>{if(p.out){tokens[k].visible=false;PW.remove(tokB[k])}});refreshAll();
+    if(S.phase==='order'||!S.order.done)runOrder();
+    else{const t=S.trading,R={ph:S.phase,dk:S.dk,db:S.debt,au:S.auc,left:v.left||0};if(t&&t.by!==hIdx()&&!S.players[t.b].bot&&!S.players[t.a].bot){R.tr=t;R.of=S.offer;R.ac=S.act}S.auc=null;S.dk=null;playTurn(R)}}
   else $('setup').classList.add('show');
   drawTk();netInit()}
 document.fonts.load('700 40px Jost').catch(()=>{}).then(()=>Promise.all(['500','600','800'].map(w=>document.fonts.load(w+' 40px Jost').catch(()=>{})))).then(()=>document.fonts.ready).then(()=>picsReady).then(()=>{dressRoom();drawBoard();
