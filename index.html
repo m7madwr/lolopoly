@@ -1028,8 +1028,15 @@ function toast(s,mine,pi){showToast(mine!=null&&pi===hIdx()?mine:s);netFx({k:'to
 let toastT;function showToast(s){const e=$('toast');e.textContent=s;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2600)}
 
 /* money */
-function gain(p,n){p.money+=n;render()}
-function pay(p,amt,to){if(amt<=0)return;p.money-=amt;if(to)to.money+=amt;render()}
+function gain(p,n){p.money+=n;collect();render()}
+function pay(p,amt,to){if(amt<=0)return;p.money-=amt;if(to)to.money+=amt;collect();render()}
+/* rent or tax with too little cash: the owner gets what there is and the rest becomes a negative balance. Whatever comes in after that
+   (a sale, a mortgage, a trade) goes straight to the owner until the balance is back at $0 */
+function collect(){const d=S.debt;if(!d||d.neg)return;const p=cur(),to=d.to>=0&&!S.players[d.to].out?S.players[d.to]:null;
+  if(!d.sh){if(p.money>=d.amt)return;const has=Math.max(0,p.money);p.money-=d.amt;if(to)to.money+=has;d.sh=1;d.amt=Math.max(0,-p.money);
+    if(p.debts)p.debts=p.debts.filter(x=>!x.now);toast(`${p.name} is ${fmt(d.amt)} short`,`You still owe ${fmt(d.amt)}. Sell, mortgage or trade.`,S.turn);return}
+  const left=Math.max(0,-p.money),x=d.amt-left;if(x>0&&to)to.money+=x;d.amt=left;
+  if(!left)setTimeout(()=>{if(S&&S.debt===d&&choiceRes)pick('paydebt')},0)}
 function raise(p,amt){const pi=S.players.indexOf(p);let g=0;
   while(p.money<amt&&g++<200){let did=false;
     for(let i=NT-1;i>=0&&!did;i--)if(canSell(i,pi)){sellH(i);did=true}
@@ -1037,6 +1044,7 @@ function raise(p,amt){const pi=S.players.indexOf(p);let g=0;
     if(!did)break}}
 function bankrupt(p,to,why){const pi=S.players.indexOf(p),ti=to?S.players.indexOf(to):-1;
   for(let i=0;i<NT;i++)if(S.own[i]===pi&&S.h[i]){p.money+=S.h[i]*T[i].hc/2;S.h[i]=0}
+  if(to&&S.debt&&S.debt.sh&&p===cur())p.money+=S.debt.amt;
   const props=[];for(let i=0;i<NT;i++)if(S.own[i]===pi)props.push(i);let fee=0;
   if(to){to.money+=Math.max(0,p.money);to.goj+=p.goj;for(const i of props){S.own[i]=ti;if(S.mort[i])fee+=Math.round(T[i].p/2*.1)}if(fee)to.money-=fee}
   else{for(const i of props){S.own[i]=-1;S.mort[i]=false}S.aucQ=(S.aucQ||[]).concat(props)}
@@ -1066,10 +1074,11 @@ async function settleNeg(p,ep){const prev=S.phase;say('neg');S.debt={neg:1,amt:-
     if(a==='bk'&&p.money<0){const t=S.debt.to,to=t>=0&&!S.players[t].out?S.players[t]:null;bankrupt(p,to);endBankrupt()}}}
   finally{S.debt=null}
   S.phase=prev==='debt'?'moved':prev;render()}
-async function settle(p,amt,to,ep,why){const prev=S.phase;say(to?'rent':'tax');S.debt={amt,to:to?S.players.indexOf(to):-1,why};S.phase='debt';
-  try{while(true){const a=await choose(ep);
-    if(a==='paydebt'&&p.money>=amt){pay(p,amt,to);toast(`${p.name} paid ${fmt(amt)}${to?' to '+to.name:''}`);break}
-    if(a==='bk'&&p.money<amt){bankrupt(p,to);endBankrupt()}}}
+async function settle(p,amt,to,ep,why,sh){const prev=S.phase;say(to?'rent':'tax');const d=S.debt={amt,to:to?S.players.indexOf(to):-1,why,sh:sh?1:0};S.phase='debt';if(!sh)collect();
+  try{while(!(d.sh&&p.money>=0)){const a=await choose(ep);
+    if(a==='paydebt'&&!d.sh&&p.money>=amt){S.debt=null;const t=to&&!to.out?to:null;pay(p,amt,t);toast(`${p.name} paid ${fmt(amt)}${t?' to '+t.name:''}`);break}
+    if(a==='bk'&&d.sh&&p.money<0){bankrupt(p,to&&!to.out?to:null);endBankrupt()}}
+    if(d.sh)toast(`${p.name} paid everything${to?' to '+to.name:''}`)}
   finally{S.debt=null}
   S.phase=prev==='debt'?'moved':prev;render()}
 function checkWin(){const alive=S.players.filter(p=>!p.out);
@@ -1357,9 +1366,10 @@ function unmortgage(i){const p=S.players[S.own[i]];sfxAll('unmortgage');pay(p,un
 
 /* ================= TURNS ================= */
 async function humanTurn(ep){const p=cur();
-  while(p.debts&&p.debts.length){const d=p.debts[0];const to=d.to>=0&&!S.players[d.to].out?S.players[d.to]:null;await settle(p,d.amt,to,ep,d.why);p.debts.shift()}
   if(p.money<0)await settleNeg(p,ep);
-  while(true){S.phase=S.rolled&&!S.again?'post':'pre';if(S.phase==='pre'&&!S.turnEnds)S.turnEnds=Date.now()+TURN_MS;render();const a=await choose(ep);
+  while(p.debts&&p.debts.length){const d=p.debts[0];d.now=1;const to=d.to>=0&&!S.players[d.to].out?S.players[d.to]:null;await settle(p,d.amt,to,ep,d.why);p.debts=p.debts.filter(x=>x!==d)}
+  while(true){/* overtime was only there to pay: once that is done the turn is over */if(S.ot){if(S.rolled)return;S.ot=0}
+    S.phase=S.rolled&&!S.again?'post':'pre';if(S.phase==='pre'&&!S.turnEnds)S.turnEnds=Date.now()+TURN_MS;render();const a=await choose(ep);
     if(a==='end')return;if(a==='pay'){payJail(p);continue}if(a==='card'){useCard(p);continue}
     if(a==='roll'){if(S.rolled&&!S.again)continue;await rollTurn(ep);if(p.out)return}}}
 async function botTurn(ep){const p=cur(),pi=S.turn;await A(ep,wait(700));
@@ -1375,13 +1385,13 @@ async function pickUp(R,ep){const p=cur();S.phase='moved';
   if(R.au){S.phase='auction';await auction(R.au.i,ep,R.au);S.phase='moved'}
   else if(R.ph==='buy'&&S.own[p.pos]<0)await buyOrAuction(p,p.pos,ep);
   else if(R.ph==='draw'&&R.dk)await drawCard(p,R.dk,ep);
-  else if(R.ph==='debt'&&R.db&&!(p.debts&&p.debts.length)){const d=R.db;
-    if(d.neg){if(p.money<0)await settleNeg(p,ep)}else await settle(p,d.amt,d.to>=0&&!S.players[d.to].out?S.players[d.to]:null,ep,d.why);
+  else if(R.ph==='debt'&&R.db&&(R.db.sh||!(p.debts&&p.debts.length))){const d=R.db;
+    if(d.neg){if(p.money<0)await settleNeg(p,ep)}else await settle(p,d.amt,d.to>=0&&!S.players[d.to].out?S.players[d.to]:null,ep,d.why,d.sh);
     if(S.aft){const n=S.aft;S.aft=0;unjail(p);await walk(p,n,ep);await land(p,ep)}
     await payEach(p,ep)}
   busy=false}
 async function playTurn(resume){if(!S||S.over)return;const ep=++EP,R=resume&&resume.ph?resume:null;
-  S.auto=false;S.walking=false;S.debt=null;S.act=null;S.trading=null;S.offer=null;S.focus=-1;hlG.visible=false;if(!resume){S.rolled=false;S.again=false;S.dbl=0;S.bt={};S.aft=0;S.due=null;S.no=[]}S.turnEnds=Date.now()+(R?Math.max(20000,Math.min(TURN_MS,R.left)):TURN_MS);if(R&&R.tr){S.trading=R.tr;S.offer=R.of;S.act=R.ac}if(camMode!=='overview')camMode='follow';if(view==='trade'||view==='manage'||inv&&inv.mode==='pick')closeAll();$('zoom').classList.remove('show');busy=false;if(cur().afk)cur().afu=1;if(!R)keep();render();
+  S.auto=false;S.walking=false;S.debt=null;S.act=null;S.trading=null;S.offer=null;S.focus=-1;hlG.visible=false;if(!resume){S.rolled=false;S.again=false;S.dbl=0;S.bt={};S.aft=0;S.due=null;S.no=[];S.ot=0}S.turnEnds=S.ot?0:Date.now()+(R?Math.max(20000,Math.min(TURN_MS,R.left)):TURN_MS);if(R&&R.tr){S.trading=R.tr;S.offer=R.of;S.act=R.ac}if(camMode!=='overview')camMode='follow';if(view==='trade'||view==='manage'||inv&&inv.mode==='pick')closeAll();$('zoom').classList.remove('show');busy=false;if(cur().afk)cur().afu=1;if(!R)keep();render();
   try{if(R)await pickUp(R,ep);if(S.aucQ&&S.aucQ.length){await runAucQ(ep);S.auto=false;S.turnEnds=Date.now()+TURN_MS;render()}cur().bot?await botTurn(ep):await humanTurn(ep)}catch(e){if(e!==ABORT)console.error(e)}
   if(ep!==EP)return;nextTurn()}
 /* AFK plays one turn for its owner; after it, they must play a whole turn themselves before it can be used again */
@@ -1402,8 +1412,11 @@ function autoChoice(){const p=cur();
   if(S.phase==='buy'){const d=T[p.pos];return p.money-d.p>=150?'buy':'auction'}
   if(S.phase==='pre'){if(p.jail&&p.goj)return'card';return'roll'}
   return'end'}
-/* time is up: the dice are thrown for the player and nothing else. Buying, paying, selling, ending the turn and bankruptcy are always their own choice */
+/* time is up: the dice are thrown for the player and nothing else. Buying, paying, selling and bankruptcy are always their own choice.
+   Who still owes money goes into overtime: the turn ends once it is paid. Who is only trading loses the table, and the next player starts */
 function forceEnd(){if(!S||S.over)return;const p=cur();S.turnEnds=0;if(p.bot||p.afk){render();return}
+  if(S.phase==='debt'&&S.debt){S.ot=1;toast(`${p.name} is in overtime`,'Overtime! Pay what you owe, then your turn ends.',S.turn);render();return}
+  if(S.phase==='post'&&S.trading&&S.wait===S.turn&&choiceRes){S.trading=null;S.offer=null;S.act=null;toast(`${p.name}'s time is up`,'Your time is up. The trade is closed.',S.turn);if(isMe(p))closeAll();pick('end');return}
   if(S.phase!=='pre'||S.wait!==S.turn||!choiceRes){toast(`${p.name}'s time is up`,'Your time is up. It is still your move.',S.turn);render();return}
   S.trading=null;S.offer=null;S.act=null;if(S.focus>=0)unfocus();S.turnEnds=Date.now()+TURN_MS;
   toast(`${p.name}'s time is up`,'Your time is up. The dice are thrown for you.',S.turn);
@@ -1447,7 +1460,7 @@ function menuHTML(){if(!S||S.over||view!=='game')return'';const p=cur(),hi=hIdx(
   if(S.phase==='order')return myPick()&&!bz()?mb('roll','Roll Dice','dice',1):'';
 
   if(S.walking&&p===me)return skipWalk?'':S.drv&&S.drv.p===hi?`<div class="mhint"><b>W A S D</b> or arrow keys: walk to <b>${esc(T[(S.drv.s+S.drv.n)%NT].n)}</b></div>`+mb('skip','Walk for me','end',1):mb('skip','Skip','end',1);
-  if(S.phase==='debt'&&S.debt&&p===me&&myPick()){const d=S.debt,can=d.neg?p.money>=0:p.money>=d.amt;return mb('paydebt',d.neg?'Continue':'Pay','cash',1,d.neg?'':`<span class="badge">-${fmt(d.amt)}</span>`,!can)+(can?'':mb('bk','Bankrupt','no'))+mb('manage','Manage Properties','house')+mb('inv','Inventory','inv')+mb('ovw','Board overview','board')}
+  if(S.phase==='debt'&&S.debt&&p===me&&myPick()){const d=S.debt,can=d.neg?p.money>=0:p.money>=d.amt;return(d.sh?'':mb('paydebt',d.neg?'Continue':'Pay','cash',1,d.neg?'':`<span class="badge">-${fmt(d.amt)}</span>`,!can))+mb('manage','Manage Properties','house',d.sh)+mb('trade','Trade','trade')+(can?'':mb('bk','Bankrupt','no'))+mb('inv','Inventory','inv')+mb('ovw','Board overview','board')}
   if(S.auc&&!S.auc.sold&&S.auc.ask===hi&&myPick()){const v=S.auc.val,f=k=>me.money<v+k;return mb('b5','Add $5','cash',1,'',f(5))+mb('b20','Add $20','cash',0,'',f(20))+mb('b50','Add $50','cash',0,'',f(50))+mb('inv','Inventory','inv')+mb('wd','Withdraw','no')}
   if(p!==me||bz()||!myPick()||S.auc)return mb('inv','Inventory','inv')+mb('ovw','Board overview','board');
   if(S.phase==='draw')return mb('draw','Draw','inv',1);
@@ -1486,12 +1499,12 @@ function render(){if(!S)return;if(choiceRes&&S.wait>=0||S.over)keep();updateCash
   if(!S.walking&&!phys&&!tw.length)settleAll();
   S.players.forEach((p,pi)=>{const d=p.money-(prevMoney[pi]??p.money);prevMoney[pi]=p.money;if(d)moFly(pi,d)});
   const sd=$('side');const hi=hIdx();
-  const sh=view!=='game'?'':S.phase==='buy'&&S.turn===hi?deedHTML(cur().pos):S.auc?deedHTML(S.auc.i):S.debt&&S.turn===hi?`<img class="mrs" src="img/mr_${S.debt.neg?'sad':'pay'}.webp" alt="">`:'';if(sd.dataset.h!==sh){sd.dataset.h=sh;sd.innerHTML=sh}
+  const sh=view!=='game'?'':S.phase==='buy'&&S.turn===hi?deedHTML(cur().pos):S.auc?deedHTML(S.auc.i):S.debt&&S.turn===hi?`<img class="mrs" src="img/mr_${S.debt.neg||S.debt.sh?'sad':'pay'}.webp" alt="">`:'';if(sd.dataset.h!==sh){sd.dataset.h=sh;sd.innerHTML=sh}
   const au=$('auc');if(S.auc&&view==='game'){au.classList.add('show');const h=aucHTML();if(au.dataset.h!==h){au.dataset.h=h;au.innerHTML=h}}
   else if(S.debt&&S.debt.neg&&view==='game'){const p=cur(),can=p.money>=0;au.classList.add('show');
     au.innerHTML=`<div class="gp t">Negative balance</div><h4>${isMe(p)?'You are':esc(p.name)+' is'} in debt</h4><div class="small">${can?'Balance is back to $0 or more. Press Continue.':'You cannot play until your balance is $0 or more. Mortgage or sell houses in Manage Properties, or declare bankruptcy.'}</div><div class="gp b">${fmt(p.money)}</div>`}
   else if(S.debt&&view==='game'){const d=S.debt,to=d.to>=0?S.players[d.to]:null,p=cur(),can=p.money>=d.amt;au.classList.add('show');
-    au.innerHTML=`<div class="gp t">${esc(d.why)}</div><h4>${isMe(p)?'You owe':esc(p.name)+' owes'} ${to?esc(to.name):'the bank'}</h4><div class="small">${can?'Press Pay to continue.':'Not enough cash. Mortgage or sell houses in Manage Properties, or declare bankruptcy.'}</div><div class="gp b">${fmt(d.amt)}</div>`}
+    au.innerHTML=`<div class="gp t">${esc(d.why)}</div><h4>${isMe(p)?'You owe':esc(p.name)+' owes'} ${to?esc(to.name):'the bank'}</h4><div class="small">${d.sh?`${isMe(p)?'Sell, mortgage or trade':esc(p.name)+' has to sell, mortgage or trade'}. The money goes to ${to?esc(to.name):'the bank'} until the balance is back to $0.${isMe(p)?' If you cannot, declare bankruptcy.':''}`:isMe(p)?'Press Pay to continue.':''}</div><div class="gp b">${d.sh?fmt(p.money):fmt(d.amt)}</div>`}
   else au.classList.remove('show');
   if(!S.auc)au.dataset.h='';$('ahelp').classList.toggle('show',!!(S.auc&&!S.auc.sold&&!ahOff&&view==='game'));syncDeck();
   const ac=$('act');let at=S.act&&view==='game'?actText(S.act):'';ac.classList.toggle('show',!!at);{const eye=!!(at&&S.trading&&S.trading.give);ac.classList.toggle('eye',eye);if(eye)at='👁 Watch: '+at}if(ac.textContent!==at)ac.textContent=at;
@@ -1500,7 +1513,7 @@ function render(){if(!S)return;if(choiceRes&&S.wait>=0||S.over)keep();updateCash
   $('dpad').classList.toggle('show',!!(S.drv&&S.drv.p===hIdx()&&!skipWalk&&matchMedia('(pointer:coarse)').matches));
   drawOrder();drawTimer()}
 function drawTimer(){const t=$('timer');if(!S||S.phase==='order'||S.over){t.style.display='none';return}t.style.display='';const p=cur(),s=Math.max(0,Math.ceil((S.turnEnds-Date.now())/1000));if(isMe(p)&&s<=10&&s>0&&s!==sndTick&&!S.auto){sndTick=s;sfx('tick')}
-  const txt=`<img src="${portO(p.tk,p.c).url}" alt=""><span>${isMe(p)?'Your turn':esc(p.name)+' is playing'}</span><span class="t${s<=15?' low':''}">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span>`;if(t.innerHTML!==txt)t.innerHTML=txt;
+  const txt=`<img src="${portO(p.tk,p.c).url}" alt=""><span>${isMe(p)?'Your turn':esc(p.name)+' is playing'}</span><span class="t${s<=15?' low':''}">${S.ot?'Overtime':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}</span>`;if(t.innerHTML!==txt)t.innerHTML=txt;
   /* the same clock over the trade table */const q=$('ttm');if(q.dataset.h!==txt){q.dataset.h=txt;q.innerHTML=txt}}
 function drawOrder(){const box=$('order');if(!S||S.phase!=='order'){box.classList.remove('show');return}box.classList.add('show');
   const r=S.order.rolls,list=S.players.map((p,pi)=>({p,pi,v:r[p.j]})).sort((a,b)=>a.v==null&&b.v==null?a.p.j-b.p.j:a.v==null?1:b.v==null?-1:b.v-a.v||a.p.j-b.p.j);
@@ -1573,7 +1586,7 @@ function zoomDeed(i,again){const hi=hIdx(),o=S?S.own[i]:-1,pick=inv&&inv.mode===
 $('zoom').addEventListener('click',e=>{if(e.target.id==='zoom')closeZoom()});
 /* the Add Money card: it turns into the question itself, there is no second window */
 let AM=null;const MCARD='<svg viewBox="0 0 210 400" preserveAspectRatio="none"><rect x="15" y="15" width="180" height="370" fill="none" stroke="#f8e27e" stroke-width="4.5"/><rect x="22" y="22" width="166" height="356" fill="none" stroke="#f8e27e" stroke-width="1.6"/><rect x="31" y="31" width="148" height="338" fill="#c5a95f"/><rect x="31" y="31" width="148" height="338" rx="72" ry="66" fill="#17161a"/></svg>';
-function askAmount(pi,side){AM={pi,side,max:S.players[pi].money-TR[side].cash,v:0};$('zc').classList.add('lift');
+function askAmount(pi,side){AM={pi,side,max:Math.max(0,S.players[pi].money-TR[side].cash),v:0};$('zc').classList.add('lift');
   $('zc').innerHTML=`<button type="button" class="mcard" id="mCard" data-z="ask" aria-label="Add Money" style="border:0;padding:0">${MCARD}<svg viewBox="0 0 210 400" preserveAspectRatio="none"><ellipse cx="105" cy="200" rx="68" ry="80" fill="none" stroke="#f8e27e" stroke-width="3" stroke-dasharray="10 8"/><g fill="#f8e27e"><text x="93" y="234" font-family="Jost" font-weight="800" font-size="96" text-anchor="middle">$</text><path d="M128 206h12v13h13v12h-13v13h-12v-13h-13v-12h13z" stroke="#17161a" stroke-width="7" paint-order="stroke"/></g></svg></button><div class="acts">${zb('ask','Add Money','',1)}</div>${backPill}`;$('zoom').classList.add('show');
   $('zc').onclick=e=>{const b=e.target.closest('[data-z]');if(!b||!AM||b.disabled)return;const z=b.dataset.z;if(z==='back')return closeZoom();if(z==='ask')return amtStep();
     if(z==='max'||z==='clr'||z[0]==='+'){setAmt(z==='max'?AM.max:z==='clr'?0:AM.v+ +z.slice(1));return}if(z==='ok')amtAdd()}}
@@ -1657,7 +1670,7 @@ function onTres(f){const word=f.r==='acc'?`${f.n} accepted!`:f.r==='ctr'?`${f.n}
   else if(f.r==='ctr'){addCash(t.give,f.need);t.mode='review';changed();tmsg(word,1800)}
   else{t.done=1;tmsg(word,1500).then(()=>{if(TR===t)uiReset()})}}
 function execTrade(TR){const a=S.players[TR.a],b=S.players[TR.b];
-  if(a.money<TR.give.cash||b.money<TR.get.cash||a.goj<TR.give.goj||b.goj<TR.get.goj)return false;if(TR.give.props.some(i=>S.own[i]!==TR.a)||TR.get.props.some(i=>S.own[i]!==TR.b))return false;
+  if(Math.max(0,a.money)<TR.give.cash||Math.max(0,b.money)<TR.get.cash||a.goj<TR.give.goj||b.goj<TR.get.goj)return false;if(TR.give.props.some(i=>S.own[i]!==TR.a)||TR.get.props.some(i=>S.own[i]!==TR.b))return false;
   pay(a,TR.give.cash,b);pay(b,TR.get.cash,a);TR.give.props.forEach(i=>S.own[i]=TR.b);TR.get.props.forEach(i=>S.own[i]=TR.a);
   a.goj-=TR.give.goj;b.goj+=TR.give.goj;b.goj-=TR.get.goj;a.goj+=TR.get.goj;refreshAll();toast(`${a.name} and ${b.name} made a deal`);render();return true}
 
@@ -1852,15 +1865,15 @@ function handleFx(f){if(!f||typeof f!=='object')return;
 function packS(){return{P:S.players.map(p=>[p.name,p.bot?1:0,p.c,p.j,p.tk,p.money,p.pos,p.jail?1:0,p.jt|0,p.out?1:0,p.goj|0,p.id,spotOf(p),p.afk?1:p.acd?2:0]),
   o:S.own.map(v=>v<0?'-':v).join(''),h:S.h.join(''),m:S.mort.map(v=>v?1:0).join(''),t:S.turn,ph:S.phase,w:S.wait??-1,r:S.rolled?1:0,ag:S.again?1:0,od:S.order.done?1:0,orr:S.order.rolls,
   au:S.auc?{i:S.auc.i,val:S.auc.val,holder:S.auc.holder,out:S.auc.out,ask:S.auc.ask,sd:S.auc.sold?1:0}:null,db:S.debt||null,tr:S.trading||null,ac:S.act||null,no:S.no||[],f:S.focus??-1,dk:S.dk||0,te:S.turnEnds?Math.max(0,S.turnEnds-Date.now()):0,
-  x:S.auto?1:0,wk:S.walking?1:0,dv:S.drv?[S.drv.p,S.drv.s,S.drv.n]:null,ov:S.over?1:0,wn:S.win??-1,of:S.offer||null,ls:S.last,bt:S.bt||{}}}
+  x:S.auto?1:0,ot:S.ot?1:0,wk:S.walking?1:0,dv:S.drv?[S.drv.p,S.drv.s,S.drv.n]:null,ov:S.over?1:0,wn:S.win??-1,of:S.offer||null,ls:S.last,bt:S.bt||{}}}
 const num=(v,a,b,d=0)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):d},COL=/^#[0-9a-f]{6}$/i;
 function unpackS(d){const sideC=s=>({props:(s&&Array.isArray(s.props)?s.props:[]).map(x=>num(x,0,NT-1)),cash:num(s&&s.cash,0,1e7),goj:num(s&&s.goj,0,9),notes:(s&&Array.isArray(s.notes)?s.notes:[]).slice(0,24).map(Number).filter(v=>NOTE[v])});
   return{players:(d.P||[]).slice(0,6).map(a=>({name:cleanName(a[0])||'Player',bot:a[1]?1:0,c:COL.test(a[2])?a[2]:'#444',j:num(a[3],0,5),tk:num(a[4],0,NTK-1),money:num(a[5],-1e6,1e7),pos:num(a[6],0,NT-1),jail:a[7]?1:0,jt:num(a[8],0,3),out:a[9]?1:0,goj:num(a[10],0,9),id:String(a[11]),sl:num(a[12],0,5),afk:a[13]===1?1:0,acd:a[13]===2?1:0,debts:[]})),
    own:[...String(d.o)].slice(0,NT).map(c=>c==='-'?-1:num(c,0,5)),h:[...String(d.h)].slice(0,NT).map(c=>num(c,0,5)),mort:[...String(d.m)].slice(0,NT).map(c=>c==='1'),
    turn:num(d.t,0,5),phase:String(d.ph),wait:num(d.w,-1,5,-1),rolled:!!d.r,again:!!d.ag,dbl:0,order:{done:!!d.od,rolls:Object.fromEntries(Object.entries(d.orr&&typeof d.orr==='object'?d.orr:{}).map(([k,v])=>[num(k,0,5),num(v,2,12)]))},
    auc:d.au?{i:num(d.au.i,0,NT-1),val:num(d.au.val,0,1e7),holder:num(d.au.holder,-1,5,-1),out:(Array.isArray(d.au.out)?d.au.out:[]).map(x=>num(x,0,5)),ask:num(d.au.ask,-1,5,-1),sold:d.au.sd?1:0}:null,
-   debt:d.db?{amt:num(d.db.amt,0,1e7),to:num(d.db.to,-1,5,-1),why:String(d.db.why||'').slice(0,60),neg:d.db.neg?1:0}:null,trading:d.tr?{a:num(d.tr.a,0,5),b:num(d.tr.b,0,5),by:num(d.tr.by,0,5),k:num(d.tr.k,0,1e6),st:d.tr.st==='offer'?'offer':'edit',give:sideC(d.tr.give),get:sideC(d.tr.get)}:null,
-   no:(Array.isArray(d.no)?d.no:[]).slice(0,6).map(x=>num(x,0,5)),act:Array.isArray(d.ac)?[num(d.ac[0],0,5),String(d.ac[1]).slice(0,60)]:null,focus:num(d.f,-1,NT-1,-1),dk:d.dk==='luck'||d.dk==='chest'?d.dk:null,turnEnds:d.te?Date.now()+num(d.te,0,3e5):0,auto:!!d.x,walking:!!d.wk,drv:Array.isArray(d.dv)?{p:num(d.dv[0],0,5),s:num(d.dv[1],0,NT-1),n:num(d.dv[2],1,12)}:null,over:!!d.ov,win:num(d.wn,-1,5,-1),
+   debt:d.db?{amt:num(d.db.amt,0,1e7),to:num(d.db.to,-1,5,-1),why:String(d.db.why||'').slice(0,60),neg:d.db.neg?1:0,sh:d.db.sh?1:0}:null,trading:d.tr?{a:num(d.tr.a,0,5),b:num(d.tr.b,0,5),by:num(d.tr.by,0,5),k:num(d.tr.k,0,1e6),st:d.tr.st==='offer'?'offer':'edit',give:sideC(d.tr.give),get:sideC(d.tr.get)}:null,
+   no:(Array.isArray(d.no)?d.no:[]).slice(0,6).map(x=>num(x,0,5)),act:Array.isArray(d.ac)?[num(d.ac[0],0,5),String(d.ac[1]).slice(0,60)]:null,focus:num(d.f,-1,NT-1,-1),dk:d.dk==='luck'||d.dk==='chest'?d.dk:null,turnEnds:d.te?Date.now()+num(d.te,0,3e5):0,auto:!!d.x,ot:!!d.ot,walking:!!d.wk,drv:Array.isArray(d.dv)?{p:num(d.dv[0],0,5),s:num(d.dv[1],0,NT-1),n:num(d.dv[2],1,12)}:null,over:!!d.ov,win:num(d.wn,-1,5,-1),
    offer:d.of?{a:num(d.of.a,0,5),b:num(d.of.b,0,5),k:num(d.of.k,0,1e6),give:sideC(d.of.give),get:sideC(d.of.get)}:null,last:num(d.ls,2,12,7),
    bt:Object.fromEntries(Object.entries(d.bt&&typeof d.bt==='object'?d.bt:{}).map(([k,v])=>[num(k,0,NT-1),num(v,0,5)])),decks:{luck:{q:[]},chest:{q:[]}}}}
 let tokAt=[],tokQ=[],winShown=false;
@@ -1984,7 +1997,7 @@ function beginGame(pls){
 $('go').onclick=newGame;
 /* bankruptcy is never one click: it says first who gets everything */
 function askBk(){const d=S&&S.debt,me=S&&S.players[hIdx()];if(!d||!me||!myPick())return;const to=d.to>=0&&S.players[d.to]&&!S.players[d.to].out?S.players[d.to]:null,hi=hIdx(),n=S.own.filter(o=>o===hi).length,hs=S.h.some((v,i)=>v&&S.own[i]===hi),pr=n===1?'your 1 property':`all ${n} of your properties`,w=to?`<b>${esc(to.name)}</b>`:'';
-  $('bkT').innerHTML=`Are you sure you want to go bankrupt?<br><br>${hs?'Your houses and hotels are sold to the bank for half their price.<br>':''}${to?`${w} gets all your money${n?' and '+pr:''}${me.goj?', and your Get Out of Jail Free cards':''}.`:`Your money goes to the bank${n?`, and ${pr} ${n===1?'is':'are'} auctioned to the other players`:''}.`}<br>You are out of the game, but you can keep watching.${n?'<br><br>You can still mortgage or sell in Manage Properties to find the money.':''}`;
+  $('bkT').innerHTML=`Are you sure you want to go bankrupt?<br><br>${hs?'Your houses and hotels are sold to the bank for half their price.<br>':''}${to?`${w} gets ${me.money>0||hs?`all your money${n?' and '+pr:''}`:n?pr:'nothing more from you'}${me.goj?', and your Get Out of Jail Free cards':''}.`:`Your money goes to the bank${n?`, and ${pr} ${n===1?'is':'are'} auctioned to the other players`:''}.`}<br>You are out of the game, but you can keep watching.${n?'<br><br>You can still sell, mortgage or trade to find the money.':''}`;
   $('bkM').classList.add('show');$('bkNo').focus()}
 const endBk=()=>$('bkM').classList.remove('show');$('bkNo').onclick=endBk;$('bkYes').onclick=()=>{endBk();act('bk')};
 addEventListener('keydown',e=>{if(e.key==='Escape')endBk()});
